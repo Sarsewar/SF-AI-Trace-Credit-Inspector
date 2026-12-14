@@ -1,0 +1,5 @@
+# References and third-party notices
+
+The bundled application has no imported SF Explorer runtime package. The pre-existing illustrative architecture diagrams acknowledge inspiration from [SF Explorer app](https://github.com/sf-explorer/app) and the [SF Explorer data-model package](https://www.npmjs.com/package/@sf-explorer/salesforce-data-models), which lists MIT as its license. The release retains this attribution; the precise upstream notice and the provenance of any adapted diagram content must be confirmed before distributing substantial portions of upstream material. No assertion of independent license clearance is made. The optional research-derived semantic/evaluation module is omitted from this distribution.
+
+Official API and schema links appear in [REFERENCES.md](REFERENCES.md). Salesforce and Agentforce are trademarks of Salesforce, Inc.; the extension is independent and references its compatibility and data sources only. No trademark rights are granted by the extension's MIT license.
