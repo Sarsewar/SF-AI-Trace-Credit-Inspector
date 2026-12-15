@@ -154,17 +154,28 @@ Select **Full screen** from the ERD toolbar for an expanded workspace. All exist
 
 ### Chrome Web Store
 
-Install AI Trace & Credit Inspector from its official Chrome Web Store listing when available. Use the version displayed in `chrome://extensions/` when reporting an issue. Chrome-managed updates apply to store installations.
+Install **AI Trace & Credit Inspector** for free from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/ai-trace-credit-inspector/dmmdpabahlcmkcedjccppilbhindgeip).
 
-This GitHub repository is **not an installable extension**. Cloning or downloading the repository will only retrieve public documentation. A verified store listing link can be added here once published; no unverified listing URL is provided.
+1. Click **Add to Chrome** and review the requested permissions.
+2. Open an authorized Salesforce organization.
+3. Launch the extension and complete the responsible-use acknowledgement.
+4. Run the readiness check before fetching data.
 
-### Authorized local testing (optional)
+Alternatively, use **Offline CSV / TSV Mode** without connecting
+to a Salesforce organization.
 
-If you have received an extension bundle directly from the maintainer for testing:
-1. Extract the supplied bundle into a dedicated folder.
-2. Open `chrome://extensions/` and enable **Developer mode**.
-3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
-4. Use a Salesforce sandbox and approved test data first. Update unpacked installations manually using the maintainer's latest bundle.
+### Updates & Support
+
+- Chrome automatically manages updates for Web Store installations.
+- Check your installed version at `chrome://extensions/`.
+- Review the [Prerequisites](#4-org-setup--prerequisites)
+  before using Live Mode.
+- Report bugs, incorrect calculations or concerns through
+  [GitHub Issues](https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues).
+- Include the installed version when reporting an issue.
+- Never include session credentials, confidential logs or
+  customer data in public issue reports.
 
 ---
 
