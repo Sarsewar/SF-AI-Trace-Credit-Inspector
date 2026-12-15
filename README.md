@@ -53,6 +53,14 @@
 
 ---
 
+## 🧮 How Are the Numbers Calculated?
+
+Explore the [Developer Calculation Handbook](CALCULATION_GUIDE.md) to understand the calculation engine behind AI Trace & Credit Inspector.
+
+Learn how Flex Credits, metered and unmetered usage, agent action costs, Coworker adoption, session analytics and Digital Wallet reconciliation work — with technical field mappings, diagrams, worked examples and a hands-on tutorial.
+
+---
+
 ## 1. Why AI Trace & Credit Inspector?
 
 **One investigation workspace for authorized Salesforce AI pilots and operations.** Salesforce already provides official tools for consumption, adoption, feedback, session tracing and Data 360 querying. Start with those authoritative sources. AI Trace & Credit Inspector is a companion for people who want to connect the available data, examine individual traces, compare locally calculated usage categories, and produce approved exports without building a custom reporting pipeline. It does not benchmark or replace Salesforce services. Available capabilities depend on the actual org, license, permissions and loaded data.
