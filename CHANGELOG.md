@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1 — Maintenance update
+
+Based on the original published v1.0.0, not the experimental strict-metering branch.
+
+- Added live Flex Credit and Data Services Credit balance cards for supported Production connections, with consumed, entitled, remaining and utilization percentage. Filtered period consumption remains separate from live account balances.
+- Preserved the original System Overview and six-category metering model, including separately identified unverified estimated metered exposure.
+- Org-default timezone reporting, manual timezone override, calendar-day query boundaries, expanded date ranges and reporting-date audit fields.
+- Expanded org multiplier field and unit handling, effective-date filtering and conflict selection; improved SQL response metadata mapping.
+- Session Explorer now includes attributable background requests; added a Background Calls user filter and improved structured response rendering and raw copy.
+- Compact header and Inspector version display sourced from the extension manifest.
+- Added scope and sandbox-lag guidance. No licensing/SKU optimization calculator or new license discovery.
+
+**Validation:** Maintainer reported a Production Digital Wallet reconciliation match for the tested org. This is not a cross-org billing accuracy certification. The original duplicate Usage DMO ID, manual sandbox overlap, nonpositive TEUE credits, and non-Flex-only TEUE edge cases remain documented in the README.
+
+
 ## 1.0.0 — Initial release candidate
 
 - Independent product title, original icon set and six themes.
