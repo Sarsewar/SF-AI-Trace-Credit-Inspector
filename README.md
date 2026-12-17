@@ -1,6 +1,6 @@
-# AI Trace & Credit Inspector (v1.0.1)
+# AI Trace & Credit Inspector (v1.0.4)
 
-![Release](https://img.shields.io/badge/release-1.0.1-blue)
+![Release](https://img.shields.io/badge/release-1.0.4-blue)
 [![Support](https://img.shields.io/badge/support-GitHub%20Issues-orange)](https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-green)](#installation)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-teal)](#)
@@ -11,7 +11,7 @@
 
 **AI Trace & Credit Inspector** is an **independent, experimental Chrome developer extension** for authorized developers, administrators, architects and technical pilot leads to inspect **Agentforce** and **Agentforce Coworker** sessions, reconcile **Flex Credits** across **Production + Sandbox** orgs, track **Coworker Insights (`afcw_*`)** telemetry and written feedback, visualize **Consumption Analytics**, explore **Live Interactive ERDs**, audit **STDM topics/steps/guardrails**, investigate **Background / Sessionless AI Calls**, and export **recognized user-role prompts with optional best-effort masking** — either **Online** directly against your logged-in org or **Offline** via local CSV/TSV uploads.
 
-**About this repository:** This is the public documentation, feedback and issue-tracking portal. The complete extension source and installation bundle are not hosted here. The v1.0.1 maintenance release builds on the original published v1.0.0 accounting model; it is not the experimental strict-metering or license-optimization branch. A separate source repository release may be considered after the initial feedback period; no date is promised. The MIT license applies to covered distributed materials; a Chrome package is inspectable and its recipients may exercise the applicable license rights.
+**About this repository:** This is the public documentation, feedback and issue-tracking portal. The complete extension source and installation bundle are not hosted here. The v1.0.4 release is the direct public update from v1.0.2, combining the intermediate reconciliation and identity improvements with the new workspace UI; it builds on the original v1.0.0 accounting model; it is not the experimental strict-metering or license-optimization branch. A separate source repository release may be considered after the initial feedback period; no date is promised. The MIT license applies to covered distributed materials; a Chrome package is inspectable and its recipients may exercise the applicable license rights.
 
 
 **Intended audience:** Authorized developers and administrators performing approved technical investigation. No employee surveillance, cross-customer benchmarking, or replacement of official services.
@@ -89,18 +89,27 @@ The application is useful because it assembles these investigation steps in one 
 - **Modern Workspace UX & Built-In Guidance:** Left navigation collapsed by default, collapsible header and navigation rail, **6 color themes** (*Daylight, Arctic, Sandstone, Cobalt, Obsidian, Evergreen*), Quick Command Palette (`Ctrl+K` / `⌘K`), collapsible card/table sections (*Collapse All / Expand All*), a **12-Step Interactive Guided Tour** (`Tour` button in header / Home / `Ctrl+K`), and contextual **`ⓘ` Info Icons** on every view and major card explaining *what it is* and *what it does*.
 
 ### 🔐 Automatic Permission & Readiness Pre-Check
-Immediately upon connecting to an org (using metadata and core API checks before running analytics queries), automatically verifies:
+Immediately upon connecting to an org (using metadata and core API checks before running analytics queries), automatically checks available evidence for:
 1. Org Session & **API Enabled** (`UserPermissionAccess`)
 2. **Data 360 / Data Cloud Query Access** (via `PermissionSetAssignment` + `/ssot/metadata` discovery)
 3. **AI Usage DMO** (`AiAgentGenerativeAiUsage_std__dlm`)
 4. **STDM Session Tracing & Einstein Audit DMOs**
-5. **Optional Production Digital Wallet DLOs** (`TenantEnrichedUsageEvent__dll`, `TenantUsageTypeMultiplier__dll`)
+5. **Optional Production Digital Wallet DLOs** (`TenantHourlyEntitlementConsumption__dll`, `TenantEnrichedUsageEvent__dll`, `TenantUsageTypeMultiplier__dll`)
+
+**New in v1.0.4:** The Home checklist reuses the existing readiness report, discovered metadata, available Coworker assignment evidence and already loaded Wallet balances. Items are labeled Auto-detected, Partial, Not detected, Not verified, Manually confirmed or Not applicable. The checklist does not issue additional usage queries, enable features, grant permissions or verify every query/entitlement. Manual confirmations stay in RAM; Reset manual clears them only. Production Wallet checks are not applicable in a connected sandbox. 
+
+### 🧭 Redesigned workspace and learning aids
+- Compact, consistent dashboard headers; Collapse All and Expand All are aligned with the header actions. Existing six themes remain available.
+- System Overview retains live account balances and filtered-period cards; detailed reconciliation is now under **Flex Credits & Cost Hub → Digital Wallet (Prod + Sandbox)**.
+- **Cost & Metering Split** and **Calculation Breakdown & Audit** are separate subtabs. **Burn & Analytics** pairs each chart with its ledger via Chart / Ledger / Split and provides a separate Consumption Breakdown.
+- The active USD/FC rate pill links to the contract rate register. The searchable **Glossary** and inline explainers describe data sources, categories, assumptions and fallbacks. They are local educational content, not a license or billing calculator.
 
 ### 💳 Production + Sandbox Digital Wallet Reconciliation
+- **THEC:** A single grouped query for processed Flex Credit records uses the same date range as TEUE (all users), sums the recorded `unitsconsumed__c` without applying multipliers again, and keeps TEUE as a separate source for feature/action attribution. No overlap is added. Compare the displayed source variance and latest UTC timestamps; a successful query and event timestamp do not certify billing completeness. Validate against official Digital Wallet and statements. [THEC reference](https://help.salesforce.com/s/articleView?id=xcloud.wallet_thec_reference.htm&language=en_US&type=5).
 - **Live Digital Wallet balance cards:** In a supported Production connection, use **Refresh live balances** to retrieve recognized Flex Credit and Data Services Credit cards (consumed, entitled, remaining and utilization percentage). These are account-level values, independent of the dashboard date/user filters. Cards remain separate; storage cards are not treated as Flex Credits.
-- **Filtered consumption:** A separate section displays usage from loaded TEUE records or the connected-org estimate, with Production and Sandbox splits. No matching Data Services records means unavailable, not zero.
-- **Prod + Sandbox Reconciliation (TEUE):** Auto-resolves Sandbox Org IDs (`usagereportingorgid__c`) to human-readable Sandbox Names via Tooling SOQL (`SandboxProcess`) and displays both an **Org & Environment Breakdown** (Production vs. Sandbox visual split bar) and **Consumption By Type**.
-- **⚡ Pull Open Sandbox Tab(s) & ➕ Add Sandbox Usage:** Pull live metered consumption from other open Sandbox tabs in Chrome or manually add Sandbox Org ID / Name / Units directly on **System Overview**.
+- **Filtered consumption:** A separate section prefers processed Flex Credit aggregates from THEC when valid and covering observed nonzero TEUE orgs; otherwise it uses loaded TEUE or the connected-org estimate. Data Services remain separately sourced from TEUE. No matching Data Services records means unavailable, not zero.
+- **Prod + Sandbox Reconciliation (THEC preferred, TEUE fallback):** Auto-resolves Sandbox Org IDs (`usagereportingorgid__c`) to human-readable Sandbox Names via Tooling SOQL (`SandboxProcess`) and displays both an **Org & Environment Breakdown** (Production vs. Sandbox visual split bar) and **Consumption By Type**.
+- **⚡ Pull Open Sandbox Tab(s) & ➕ Add Sandbox Usage:** Pull live metered consumption from other open Sandbox tabs in Chrome or manually add Sandbox Org ID / Name / Units in **Flex Credits & Cost Hub → Digital Wallet (Prod + Sandbox)**.
 - **Six-category financial clarity:** Separates DMO metered estimates, gateway estimates, unverified assumed metered, seat-based unmetered, platform-excluded and unclassified unmetered volume with a live visual Donut chart and editable Rate Card / Multipliers registry.
 
 ### ⭐ Agentforce Coworker Insights (`afcw_*` Telemetry)
@@ -138,7 +147,7 @@ Select **Full screen** from the ERD toolbar for an expanded workspace. All exist
 
 ### 📤 Exports, Built-in PII Redaction & Update Alerts
 - **Built-in PII Redaction Engine:** Attempts to mask common identifiers and secret patterns (such as email, phone, card, IBAN, IP and token patterns) when masking is enabled. Review outputs; it is not anonymization.
-- **Complete Export Suite:** Printable Landscape Executive Briefing PDF, Financial CSV, Calculation Audit Log (CSV/JSON), Consumption Analytics CSV, Coworker Insights Summary CSV, Coworker Feedback CSV, Weekly User Adoption CSV, Prompt Sophistication CSV, Filtered User Prompts (TXT/JSON), and All-Metrics JSON.
+- **Complete Export Suite:** Printable Landscape Executive Briefing PDF, Financial CSV, Calculation Audit Log (CSV/JSON), Consumption Analytics CSV, Coworker Insights Summary CSV, Coworker Feedback CSV, Weekly User Adoption CSV, Prompt Sophistication CSV, Filtered User Prompts (TXT/JSON), and All-Metrics JSON. v1.0.4 adds JSON for session prompts, full session timeline, gateway-bucket prompts, credit burn and token burn; background transcript TXT and row-level prompt JSON complement existing exports. Review all exported text, including full timelines, before sharing.
 - **Chrome Web Store Update Alerts:** Uses native MV3 `chrome.runtime.onUpdateAvailable` and on-demand update checks (use the version badge).
 
 ---
@@ -147,7 +156,7 @@ Select **Full screen** from the ERD toolbar for an expanded workspace. All exist
 
 ### Chrome Web Store
 
-Install AI Trace & Credit Inspector from the [official Chrome Web Store listing](https://chromewebstore.google.com/detail/ai-trace-credit-inspector/dmmdpabahlcmkcedjccppilbhindgeip). Use the installed version displayed in `chrome://extensions/` when reporting an issue. Chrome-managed updates apply to store installations.
+Install AI Trace & Credit Inspector from the [Chrome Web Store listing](https://chromewebstore.google.com/detail/ai-trace-credit-inspector/dmmdpabahlcmkcedjccppilbhindgeip). Use the installed version displayed in `chrome://extensions/` when reporting an issue. Chrome-managed updates apply to store installations.
 
 This GitHub repository is **not an installable extension**. Cloning or downloading the repository will only retrieve public documentation.
 
@@ -172,7 +181,7 @@ Verify the following in your org before using **Online Mode** (or running export
 | **3. AI Session Tracing (STDM)** | *Setup → Einstein Audit, Analytics, and Monitoring Setup* → Turn On **AI Session Tracing** (SSOT package ≥ `1.130`). | Populates `ssot__AiAgentSession__dlm`, `Participant`, `Interaction`, `Message`, and `Step`. Applies to new conversations after enablement. |
 | **4. Agentforce Coworker & Insights *(Optional)*** | *Setup → Agentforce Coworker → Get Started → Turn On*. Assign end users the `Access_Ai_Search` Permission Set Group. | **Important for Seat-Based Pricing:** Check whether the **`Unmetered User-Based AI`** Permission Set License is required for eligible users under your contract; do not infer billing solely from license assignment. Telemetry DMOs (`afcw_*`) populate automatically when Audit & Feedback is enabled (refresh timing and availability may vary). |
 | **5. User Permissions (Online Mode)** | Active org user with API + Data 360 SQL query permissions. | • Profile/PS: **API Enabled**<br>• Data 360: **Data Cloud Architect** (formerly *Data Cloud Admin*), **Data Cloud Data Aware Specialist**, or **Data Cloud User** with **Data Cloud Query Access**<br>• Data Governance: Read access to Audit, Session Tracing, and Coworker Insights DMOs<br>*(Note: Activation-only roles cannot execute Data Cloud SQL queries.)* |
-| **6. Digital Wallet DLOs *(Production Only, Optional)*** | *Data Cloud → Data Spaces → default → Add Data Lake Objects* → Add `TenantUsageTypeMultiplier__dll` & `TenantEnrichedUsageEvent__dll`. | Available in **Production** orgs only. Skipped when absent, with fallback to the editable legacy rate card. |
+| **6. Digital Wallet DLOs *(Production Only, Optional)*** | *Data Cloud → Data Spaces → default → Add Data Lake Objects* → Add `TenantUsageTypeMultiplier__dll`, `TenantEnrichedUsageEvent__dll`, and optionally `TenantHourlyEntitlementConsumption__dll`. | Available in **Production** orgs only. Skipped when absent, with fallback to the editable legacy rate card. |
 | **7. Live Wallet balances (optional)** | Supported Production connection with REST API v63+ and access to the consumption-card action. | Requires applicable Digital Wallet access, including View Consumption permission where required. Missing or inaccessible cards do not prevent offline analysis. |
 | **8. API Access Control** | Uses an existing browser session cookie. Confirm this method is authorized and permitted under your applicable Salesforce API terms; do not bypass controls. Use offline approved extracts if access is not permitted. | If your org blocks browser session REST APIs via API Access Control, use **Offline CSV / TSV Mode**. |
 
@@ -183,11 +192,11 @@ Verify the following in your org before using **Online Mode** (or running export
 ### Option 1: Online Mode (Direct to Your Connected Org)
 1. Log into any Production or Sandbox org in Chrome.
 2. Click the toolbar icon or page launcher. Authorize cookie discovery only for approved use, choose **Open in Tab** or **Pop-out**, and read/accept the workspace terms. No live initialization begins until the acknowledgement.
-3. Review the **Home** tab's automatic **Permission Pre-Check** banner to verify your org & Data Space readiness.
-4. Select the intended **Org** and **Data Space**, then a **Date Range** (start with *Last 7 Days* to keep Data 360 query scans small), optionally filter by **User**, adjust **Cap**, and configure **Layers (8/8)** (*Usage & Sessions, Multipliers DLO, STDM Topics & Errors, Background Calls, Feedback & Toxicity, Digital Wallet TEUE, Gateway Metadata, Coworker Insights `afcw_*`*).
+3. Review the **Home** tab’s automatic **Permission Pre-Check** and prerequisites checklist; confirm unverified setup items manually. This is metadata/access evidence, not a guarantee of successful SQL or entitlement.
+4. Select the intended **Org** and **Data Space**, then a **Date Range** (start with *Last 7 Days* to keep Data 360 query scans small), optionally filter by **User**, adjust **Cap**, and configure **Layers (8/8)** (*Usage & Sessions, Multipliers DLO, STDM Topics & Errors, Background Calls, Feedback & Toxicity, Digital Wallet THEC / TEUE, Gateway Metadata, Coworker Insights `afcw_*`*).
 5. Click **⚡ Fetch Metrics**. On your first live fetch in the workspace, review the contract-rate dialog, enter or confirm your USD price per 100,000 Flex Credits, check the acknowledgement, then select **Confirm rate & fetch**. Later fetches reuse the active rate. Available dashboards populate from retrieved sources; review coverage warnings for missing or partial results.
 6. Open **Session Explorer** and click any session to lazy-load its full prompts, responses, masked Trust Layer payloads, STDM steps, and token waterfall.
-7. In System Overview, compare live account balances with filtered consumption separately. In Burn & Analytics, check the reporting timezone and refetch if you change it.
+7. In System Overview, compare live account balances with filtered consumption separately. Open **Flex Credits & Cost Hub → Digital Wallet (Prod + Sandbox)** for reconciliation and source variance; in **Burn & Analytics**, check the reporting timezone and refetch if you change it.
 8. Click **Query Log** to inspect executed SQL/SOQL, row counts and local cache hits. Query text may contain confidential identifiers; do not share unredacted logs.
 9. Use **Disconnect & Clear** before changing context when needed. This clears the extension workspace, not the Salesforce login. Reconnecting and switching orgs or Data Spaces start fresh workspaces.
 
@@ -198,7 +207,7 @@ Verify the following in your org before using **Online Mode** (or running export
    - **SQL 1–2:** Production Digital Wallet DLOs (`TenantUsageTypeMultiplier__dll`, `TenantEnrichedUsageEvent__dll`)
    - **SQL 3–5:** Agentforce Coworker Insights DMOs (`afcw_QueryEvent__dlm`, `afcw_ResultEvent__dlm`, `afcw_ResultInteractionEvent__dlm`)
 4. Click **Upload CSV** in the top-right corner and select all exported files at once (reads files in chunks; practical size depends on browser memory).
-5. *(Optional)* To include Sandbox usage alongside Production offline, upload `TenantEnrichedUsageEvent__dll` or click **➕ Add Sandbox Usage** on **System Overview**.
+5. *(Optional)* To include Sandbox usage alongside Production offline, upload `TenantEnrichedUsageEvent__dll` or click **➕ Add Sandbox Usage** in **Flex Credits & Cost Hub → Digital Wallet (Prod + Sandbox)**.
 
 ---
 
@@ -206,14 +215,14 @@ Verify the following in your org before using **Online Mode** (or running export
 
 | Tab | Purpose |
 | :--- | :--- |
-| **Home** | Quick-start onboarding, live execution pipeline strip, automatic Permission Pre-Check, safe diagnostic export, and GitHub links. |
-| **System Overview** | Live Flex Credit and Data Services Credit balance cards, separate filtered consumption and **Digital Wallet Reconciliation (Prod + Sandbox)** by Org & Consumption Type, seat adoption checks, Model Utilization & Latency, Feature Distribution, and Top 8 Token-Burning Sessions. |
-| **Flex Credits & Cost** | Six-category metering breakdown (confirmed DMO metering, gateway estimates, unknown metering, seat-based, platform-excluded and unclassified unmetered) with visual Donut chart, Feature & User/System attribution, Calculation Breakdown, TEUE Variance, Editable Rate Card, CSV & Landscape Executive PDF export. |
+| **Home** | Online/offline quick start, automatic readiness checklist with manual confirmations, quick-jump workspace directory, diagnostic export and support links. |
+| **System Overview** | Live Flex Credit and Data Services Credit balance cards, separate filtered consumption, quick summary links, Model Utilization & Latency, Feature Distribution and Top Sessions. |
+| **Flex Credits & Cost Hub** | Three subtabs: Digital Wallet (Prod + Sandbox) with THEC/TEUE reconciliation and variance; Cost & Metering Split with six categories, feature/user attribution; Calculation Breakdown & Audit. CSV and printable report options. |
 | **Rates & Multipliers** | USD per Flex Credit, environment, editable fallback multipliers, matched organization records and CSV register. Changes affect local estimates only. |
-| **Burn & Analytics** | Daily Token Burn, Daily/Weekly/Monthly Flex Credits, and **Consumption Analytics** (Top Sources, Usage Types, Feature, Agent, Agent Action, Skip Reasons, and **`AgentforceCoworker`** Digital Wallet Focus Filter). |
+| **Burn & Analytics** | Burn Trends with Chart / Ledger / Split for token and credit burn, plus **Consumption Breakdown** (Top Sources, Usage Types, Feature, Agent, Agent Action, Skip Reasons, and **`AgentforceCoworker`** Digital Wallet Focus Filter). |
 | **Session Explorer** | Lazy-loaded conversation inspector showing User Messages, STDM Steps/Topics/Errors, bridged Coworker engagement/feedback badges, LLM Traces (raw + Trust Layer masked), Feedback (👍/👎), Toxicity badges, Token & Credit Waterfall, Context Growth, and Session Variables JSON. |
 | **User Utilization** | Filtered PII-masked Prompt Mining (by User, Cohort, Week), Weekly User Adoption trends, Power User Segmentation & Prompt Sophistication Matrix, and **Gateway Telemetry Breakdown (By Date & User)** with Trigger Context & Inspect modal. |
-| **Coworker Insights** | All-surface `afcw_*` telemetry (Active Users, Queries/User, Median Ask-Mode Word Length, Clicks/Citations/Copies, Feedback Rate, Top Coworker Consumers with `CreatedById` attribution, and Written Feedback Messages with one-click Session deep links) + CSV exports. |
+| **Coworker Insights** | Seat adoption/assignment evidence and all-surface `afcw_*` telemetry (Active Users, Queries/User, Median Ask-Mode Word Length, Clicks/Citations/Copies, Feedback Rate, Top Coworker Consumers with `CreatedById` attribution, and Written Feedback Messages with one-click Session deep links) + CSV exports. |
 | **STDM & Guardrails** | Topic distribution, Action failure rates, Step Execution Errors, Guardrail steps, Session Abandonment rate, and clickable Feedback & Toxicity prompt/response inspection. |
 | **Background Calls** | Sessionless AI calls (`copilot-p13n`, `PromptTemplateBatch`, `PromptBuilderPreview`, Flows) with User, Feature & Metering filters (`Metered`, `Unmetered`, `Est.`), prompt viewer, and CSV/JSON/TXT exports. |
 | **Data Model & ERDs** | Responsive, live-annotated Interactive ERDs (*Interactions & Billing + `afcw_*`*, *AI Metadata ERD*, *Live Execution Pipeline*) with full-screen / expanded mode, auto-fit, pan, zoom, detail drawer, and copyable SQL/SOQL queries. |
@@ -229,10 +238,14 @@ Verify the following in your org before using **Online Mode** (or running export
 | View | Source and interpretation |
 |---|---|
 | Live Digital Wallet cards | Read-only consumption-card API. Account-level consumption and entitlement; not restricted to the selected date range or user. Remaining = max(entitlement − consumed, 0); percentage = consumed / entitlement × 100 when entitlement is positive. Separate overage is displayed when applicable. |
-| Filtered Digital Wallet reconciliation | Loaded Tenant Enriched Usage Events (TEUE), including reported Production/Sandbox events. The inherited parser uses a positive explicit credit amount when available; otherwise it calculates usage value × multiplier. This is not a live balance. |
+| Filtered Digital Wallet reconciliation | Prefer valid processed hourly THEC sums of recorded credits from Production when coverage checks pass; otherwise use TEUE with reported credits (including signed/zero values) or usage value × multiplier fallback. Other sources/estimates remain distinguished. This is not a live balance and is not restricted by the user filter. |
 | Flex Credits & Cost Hub | Local AI Usage DMO estimates for the connected org, with gateway fallback where applicable. Includes confirmed, estimated and unverified metered exposure separately from hypothetical unmetered equivalents. |
 
 Example: a live card with 9,634 consumed and 300,000 entitled has 290,366 remaining and 3.21% used. A dashboard filtered to the last seven days could show a different amount without implying any error. Compare matching dates, reporting timezone, credit type, environment, and available data before investigating discrepancies.
+
+### User lookup and data minimization
+
+Online mode resolves only IDs from loaded sessions, AI usage, gateway/Coworker activity, or relevant Coworker access and unmetered-license assignments. Names are fetched in ID-filtered Core SOQL batches; the former all-active-User directory scan and Username projection are removed. MessagingEndUser names and exact MessagingSession relationships are supported where visible to the connected user. Missing permissions or identity metadata can leave raw IDs; the first user selection is limited to relevant licensed users and users discovered from loaded activity.
 
 ### Reporting dates and scope
 
@@ -240,21 +253,22 @@ Live ranges support Last 24 Hours, Last 7/30/90 Days, and Custom (additional opt
 
 ### Configure and inspect your rate assumptions first
 
-Open **Rates & Multipliers** from the left navigation (or the link in the Cost Hub). Enter your contract USD per FC. The public list-price reference is $500 USD per 100,000 Flex Credits, or `$0.005` per FC, as shown on the [official pricing page](https://www.salesforce.com/agentforce/pricing/); negotiated prices may differ. Before the first dashboard, session-page or connected-sandbox fetch in a workspace (including an initial metrics fetch requested by an export), a modal requires the user to review the equivalent pack price and explicitly acknowledge it. Subsequent fetches use the active rate without another prompt. Editing the rate in Rates & Multipliers or Quick Settings updates the active estimate immediately; opening a fresh workspace requires confirmation again. Changing the pack price updates the USD/FC estimate and both rate controls; canceling the modal leaves the current rate unchanged and prevents that fetch. On-demand trace hydration and already-loaded offline analysis use the active rate without prompting again. The price assumption is kept only in the current workspace and does not alter the customer contract. Both rate inputs and the environment selector reflect the same in-memory settings. Inspect the active tier summary and the loaded `TenantUsageTypeMultiplier` rows. The calculation uses a matching multiplier record (ID, usage type/subtype/environment or tier), when available; otherwise a custom fallback override or the bundled legacy default. The updated register recognizes additional DLO identifiers, subtype, environment and unit fields, filters multiplier records by current effective dates, and prefers the newer ranked row for conflicting keys. Historical periods may require separate rate verification. A tier-level display is not proof that every event uses that rate. Export the register to CSV to record your assumptions. Reset tier overrides to return to the bundled legacy values. Switching org/Data Space or reopening the workspace resets in-memory settings. No edits are written back to Salesforce.
+Open **Rates & Multipliers** from the left navigation (or the link in the Cost Hub). Enter your contract USD per FC. The public list-price reference is $500 USD per 100,000 Flex Credits, or `$0.005` per FC, as shown on the [official pricing page](https://www.salesforce.com/agentforce/pricing/); negotiated prices may differ. Before the first dashboard, session-page or connected-sandbox fetch in a workspace (including an initial metrics fetch requested by an export), a modal requires the user to review the equivalent pack price and explicitly acknowledge it. Subsequent fetches use the active rate without another prompt. Editing the rate in Rates & Multipliers or Quick Settings updates the active estimate immediately; opening a fresh workspace requires confirmation again. Changing the pack price updates the USD/FC estimate and both rate controls; canceling the modal leaves the current rate unchanged and prevents that fetch. On-demand trace hydration and already-loaded offline analysis use the active rate without prompting again. The price assumption is kept only in the current workspace and does not alter the customer contract. Both rate inputs and the environment selector reflect the same in-memory settings. Inspect the active tier summary and the loaded `TenantUsageTypeMultiplier` rows. The calculation prefers a matching date-effective multiplier record (ID, usage type/subtype/environment or tier); unknown usage types may use labeled model/feature inference, otherwise a custom fallback override or the bundled legacy default applies. These are estimates, not contract verification. The updated register recognizes additional DLO identifiers, subtype, environment and unit fields, uses effective-dated matching when historical records and event timestamps are available. The explicit metrics fetch retrieves multiplier rows newest-first with the selected row cap, or without a SQL LIMIT when No Cap is selected, and refreshes Usage DMO/TEUE data rather than serving stale local cache. Historical periods may require separate rate verification. A tier-level display is not proof that every event uses that rate. Export the register to CSV to record your assumptions. Reset tier overrides to return to the bundled legacy values. Switching org/Data Space or reopening the workspace resets in-memory settings. No edits are written back to Salesforce.
 
 **Current references:** [official billing overview](https://help.salesforce.com/s/articleView?id=ai.generative_ai_usage.htm), [metering logic](https://help.salesforce.com/s/articleView?id=ai.generative_ai_usage_metering_logic.htm&language=en_US&type=5), [pricing and current rate card](https://www.salesforce.com/agentforce/pricing/). Do not substitute examples for the contract, official usage type definitions or invoices. The cached-token rules differ across features, including Coworker, so token-only fallback calculations may diverge from billing.
 
 ### Local token block fallback (illustrative, not universal)
 ```text
-Total_Tokens       = Prompt_Tokens + Completion_Tokens (+ Separate Cache Tokens if reported)
-Units (2k Blocks)  = UsageQuantity__c  (or Math.ceil(Total_Tokens / 2000) fallback)
-Flex_Credits       = Units * Tier_Multiplier
-Estimated_USD      = Flex_Credits * Contract_Rate_Per_Credit   (default: $0.005)
+Units              = valid UsageQuantity__c (including zero)
+Prompt fallback    = ceil(row-local eligible tokens / 2000), or uniquely joined gateway tokens if missing
+Flat action fallback = 1 only for supported action/voice types when quantity unavailable (assumption)
+Flex_Credit_Equivalent = Units × Selected_Multiplier
+Estimated_USD      = Flex_Credit_Equivalent × Local_Rate_Per_Credit
 ```
 
 ### Legacy fallback multipliers (not a current verified Salesforce rate card)
 
-These are the inherited v1.0.0 defaults, labeled `legacy-v1.0.0` in the revised build. Source and effective dates have not been independently validated. Org multiplier records, when available and applicable, may override these values. The example USD rate above is editable and is not a contractual price. Validate against your own Digital Wallet, invoice and agreement before using any estimate.
+These are illustrative inherited fallback values, not a verified current rate card. Source and effective dates have not been independently validated. Org multiplier records, when available and applicable, may override these values. The example USD rate above is editable and is not a contractual price. Validate against your own Digital Wallet, invoice and agreement before using any estimate.
 
 | Usage Tier | Unit | Production | Sandbox |
 | :--- | :--- | :---: | :---: |
@@ -283,14 +297,14 @@ The skip-code mapping is a conservative local interpretation of observed codes, 
 
 The same event-based metering model can describe mixed metered and unmetered usage in one org; it does not need a profile/SKU inventory to classify explicit DMO flags. However, it cannot prove a user’s current contractual entitlement or distinguish all license models when telemetry is missing. No hybrid-license optimizer or licensing calculator is included.
 
-The Calculation Audit CSV and JSON carry structured categories and coverage warnings. To investigate a missing-metering warning, filter exported rows by `meteringCategory = metered_unverified`; review event ID, date, type, tokens, quantity, flag and formula. Blank/undated rows with zero credits may contribute to the warning count without increasing estimated credits. A missing flag is not proof of metered or unmetered consumption. Daily/weekly/monthly and financial CSVs contain category splits. Background payload exports identify query completion and available payload status separately.
+Feature breakdowns use reported feature metadata first, then available exact-request gateway, agent/action/template evidence, then a dynamic inferred usage-type/skip-reason label. If nothing usable exists, Unknown Feature remains. These display labels do not themselves change metering. The Calculation Audit CSV and JSON carry structured categories and coverage warnings. To investigate a missing-metering warning, filter exported rows by `meteringCategory = metered_unverified`; review event ID, date, type, tokens, quantity, flag and formula. Blank/undated rows with zero credits may contribute to the warning count without increasing estimated credits. A missing flag is not proof of metered or unmetered consumption. Daily/weekly/monthly and financial CSVs contain category splits. Background payload exports identify query completion and available payload status separately.
 
 ### LLM response inspection and raw copy
 
 The response viewer recognizes common structured answer envelopes and content arrays, shows readable text and retains expandable JSON and tool-call details. Unrecognized structures remain visible as JSON. **Copy Raw Response** copies the original recorded payload, not the formatted display; multiple generation payloads are joined by two newlines. The masked panel copies the recorded masked payload, not the original. These are local deterministic parsing operations, not AI inference. Inspect confidential raw payloads only with authorization. Successful retrieval does not prove text was recorded; prompt-only, empty, metadata-only and incomplete states are distinct.
 
 ### Coworker Insights Attribution & Digital Wallet Reconciliation Rules
-- **User Credit Ranking (`AiSearch__SearchAgent`):** When `UserId__c` is blank on `AiAgentGenerativeAiUsage_std__dlm`, AI Trace & Credit Inspector joins to `GenAIGatewayRequest.CreatedById` (canonicalized 15/18-char) on quote-stripped `sessionId`, as an attribution heuristic, resolving available IDs to user names.
+- **User Credit Ranking (`AiSearch__SearchAgent`):** When `UserId__c` is blank on `AiAgentGenerativeAiUsage_std__dlm`, AI Trace & Credit Inspector uses available explicit request/session relationships to attribute known identities, including gateway CreatedById where supported. Ambiguous or missing links can leave unattributed activity; review the raw attribution fields.
 - **Median Query Length:** Computed on `afcw_QueryEvent__dlm.queryString__c` filtered to `Surface_q = 'Conversational'` (Ask mode) using word count `LEN(TRIM) - LEN(REPLACE(TRIM,' ','')) + 1`.
 - **Digital Wallet Caveats:** Eligible seat-based CRM/Slack searches may be excluded from Flex Credit billing depending on entitlement and platform rules; the `AgentforceCoworker` feature tag reflects Agentforce prompt consumption only; downstream Data 360 queries appear under their own Data 360 usage types.
 
@@ -298,7 +312,7 @@ The response viewer recognizes common structured answer envelopes and content ar
 
 ## 8. Known Limitations & Platform Notes
 
-1. **Sandbox vs. Production Digital Wallet Cards:** Depending on the contract and available records, Digital Wallet can include production and nonproduction consumption. Avoid assuming universal pooling. Connect to Production with **Digital Wallet Prod+Sandbox (TEUE)** enabled (or use *Pull Open Sandbox Tab(s)*) for an estimated combined view, subject to completeness and billing rollups.
+1. **Sandbox vs. Production Digital Wallet Cards:** Depending on the contract and available records, Digital Wallet can include production and nonproduction consumption. Avoid assuming universal pooling. Connect to Production with **Digital Wallet Prod+Sandbox (THEC / TEUE)** enabled (or use *Pull Open Sandbox Tab(s)*) for an estimated combined view, subject to completeness and billing rollups.
 2. **Digital Wallet Asynchronous Rollups & Data 360 Credits:** Digital Wallet applies org-specific contract rate cards, credit reimbursements, and asynchronous rollups. Downstream Data 360 consumption (*Data 360 Queries*, *Unstructured Processing*, *Intelligent Processing*) is metered under separate Data 360 usage types.
 3. **Native Insights Refresh Latency:** Native reporting and source ingestion may lag; check the actual refresh timing and scope in your organization.
 4. **Row Cap Boundaries:** Supported online queries default to `5,000` rows. **No Cap** removes the selected dashboard row limit but does not bypass Salesforce limits, timeouts, pagination guards or browser memory constraints. Some query-specific limits still apply. Large queries may increase Data Cloud credit consumption. Narrow the date range or filter by user.
@@ -306,8 +320,8 @@ The response viewer recognizes common structured answer envelopes and content ar
 6. **PII Redaction is Best-Effort:** The built-in regex + Luhn/IBAN PII redactor covers common identifiers and credentials, but free-text company names or custom internal identifiers should still be reviewed before sharing exported prompt or feedback files externally.
 7. **Chrome Web Store Auto-Updates:** Automatic update banners (`chrome.runtime.onUpdateAvailable`) activate once the extension is installed from the Chrome Web Store; local unpacked installations must be updated manually.
 8. **Coverage warnings:** The dismissible banner reports query-specific row caps, incomplete results, unavailable fields and failed sources. Dismiss hides the banner, not the underlying completeness state. Missing data is not proof of zero usage.
-9. **Validation scope:** The maintainer reported that the v1.0.1 candidate reconciled with Digital Wallet in their tested Production org. This is a single-org observation, not a universal accuracy measurement or independent billing certification. Hybrid and seat-only orgs, sandbox/trial configurations and other scenarios still need validation. Unknown final metering is conservatively included in estimated exposure and separately identified; it does not prove a charge. User-only prompt extraction is heuristic, not a guaranteed filter.
-10. **Inherited edge cases:** Repeated Usage DMO IDs can inflate totals; manually added sandbox consumption can overlap with TEUE; explicit zero or negative TEUE credit amounts can fall back to the usage-value formula; and a TEUE result containing only non-Flex usage can produce a zero Flex reconciliation even when the Cost Hub has estimates. These are existing v1.0.0 behaviors, not newly introduced by v1.0.1. Avoid overlapping imports/manual entries and compare against the original source values. A missing credit type is not evidence of zero consumption.
+9. **Validation scope:** The maintainer reported that the earlier v1.0.1 candidate reconciled with Digital Wallet in their tested Production org. This is a single-org observation, not a universal accuracy measurement or independent billing certification. Hybrid and seat-only orgs, sandbox/trial configurations and other scenarios still need validation. Unknown final metering is conservatively included in estimated exposure and separately identified; it does not prove a charge. User-only prompt extraction is heuristic, not a guaranteed filter.
+10. **Coverage edge cases:** v1.0.4 removes identical identified Usage DMO repeats and excludes conflicting identified rows with a warning. Anonymous records cannot be safely deduplicated. Explicit signed/zero TEUE amounts are retained and local sandbox estimates remain separate from contract-scoped TEUE. Non-Flex-only TEUE is not evidence of zero Flex consumption. Source delays, missing rows and incomplete joins can still affect reconciliation.
 
 ---
 
@@ -341,6 +355,17 @@ Found a bug, org-specific schema difference, or have a feature request?
 - Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in public issues.
 
 ## 11. Release history
+
+### v1.0.4 — Direct public update from v1.0.2 (includes intermediate v1.0.3 work)
+
+- Processed hourly THEC reconciliation with TEUE fallback and source variance; live account balances remain separate.
+- Scoped user discovery, MessagingEndUser / MessagingSession identity support, effective-date multipliers, explicit refresh and row cap handling; duplicate identified usage safeguards and signed/zero TEUE handling.
+- Redesigned workspace, automatic Home checklist, active rate pill, searchable Glossary, unified chart-and-ledger burn views, expanded JSON/TXT exports and right-aligned Collapse/Expand controls.
+- No additional manifest permissions or license optimization calculator. Local calculation assumptions and coverage limitations remain visible. See [CHANGELOG.md](CHANGELOG.md) and [CALCULATION_GUIDE.md](CALCULATION_GUIDE.md).
+
+### v1.0.2 — Previous published baseline
+
+- Maintenance release of the original event-based inspector, superseded by the cumulative v1.0.4 update.
 
 ### v1.0.1 — Maintenance update
 
@@ -376,6 +401,7 @@ Agentforce, Data Cloud, Data 360, Digital Wallet, Einstein and Salesforce are tr
 - [User Agreement](TERMS.md) — authorization, permitted use, financial and privacy limitations, and user responsibility.
 - [Privacy Policy](PRIVACY.md) — data handled, cookie access, network behavior, retention and exports.
 - [Security guidance](SECURITY.md) — safe testing and private vulnerability reporting.
-- [Changelog](CHANGELOG.md) — initial public release scope.
+- [Calculation guide](CALCULATION_GUIDE.md) — calculation precedence, metering, reconciliation and worked examples.
+- [Changelog](CHANGELOG.md) — cumulative release changes.
 
 **Release readiness:** Validate the installed extension in an authorized sandbox, confirm organization-specific access and costs, and verify the applicable platform terms. The live mode uses existing session-cookie authentication; use it only where permitted. If it is not approved, use authorized offline extracts. No Salesforce or Google endorsement, legal clearance, or independent security certification is claimed.

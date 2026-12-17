@@ -1,4 +1,4 @@
-# Chrome Web Store listing (copy-ready candidate)
+# Chrome Web Store listing (v1.0.4 copy-ready candidate)
 
 ## Name
 AI Trace & Credit Inspector
@@ -16,10 +16,10 @@ Explore pilot adoption and recurring use cases. Inspect available user-role prom
 
 Key workflows:
 - Review Coworker adoption, engagement, feedback and user-role prompt samples for authorized pilot analysis.
-- Examine six structured metering categories, including unclassified non-metered usage and separately identified estimated or unverified metered exposure, burn trends and calculation records. Review local contract rates and multiplier assumptions in a dedicated register; confirm the rate once before the first live fetch in a workspace; subsequent fetches reuse it.
+- View live account balances where available and compare filtered Production + Sandbox consumption using processed hourly records with event-based fallback. Inspect six structured metering categories, including unclassified non-metered usage and separately identified estimated or unverified metered exposure, burn trends and calculation records. Review local contract rates and multiplier assumptions in a dedicated register; confirm the rate once before the first live fetch in a workspace; subsequent fetches reuse it.
 - Investigate session traces, readable structured LLM responses with raw-response copy, topic and action records, errors, guardrails and feedback. Explore three interactive architecture diagrams with pan, zoom and full-screen viewing.
 - Analyze approved CSV/TSV files offline, or use authorized, read-only live queries where browser-session authentication is permitted. No Apex installation is required.
-- Export selected local reports in supported CSV, JSON or text formats. Role detection and masking are best-effort.
+- Navigate reorganized dashboards, chart/ledger views, an automatic readiness checklist and searchable glossary. Export selected local reports, prompt transcripts and session timelines in supported CSV, JSON or text formats. Role detection and masking are best-effort.
 
 Privacy and permissions: analytics are processed within the browser without a developer-operated backend or advertising. Live mode reads Salesforce session cookies for authenticated requests to the selected authorized organization. The extension may process identifiers, AI prompts, responses, feedback and usage records. No records are sent to the developer by the application. Obtain explicit organizational authorization, including for any exports; do not bypass API or access restrictions. If live access is not permitted, use approved offline extracts instead.
 

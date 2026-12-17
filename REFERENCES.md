@@ -1,6 +1,6 @@
 # Public references and source provenance
 
-**Reference register reviewed:** 2026-12-14. URLs are for independent verification; documentation may be updated or moved by its owner. Inclusion does not imply Salesforce sponsorship, approval or certification. Public availability alone is not a grant of permission to redistribute content. Use the current version applicable to your org, contract, region and API release.
+**Existing reference register reviewed:** 2026-12-14. v1.0.4 THEC link added on 2026-12-17 from the supplied release documentation; links not comprehensively revalidated in this update. URLs are for independent verification; documentation may be updated or moved by its owner. Inclusion does not imply Salesforce sponsorship, approval or certification. Public availability alone is not a grant of permission to redistribute content. Use the current version applicable to your org, contract, region and API release.
 
 ## Salesforce: usage, metering and billing
 
@@ -12,6 +12,9 @@
 | [Agentforce pricing and Rate Card link](https://www.salesforce.com/agentforce/pricing/) | Public pricing and current rate-card navigation; $500 USD per 100,000 Flex Credits ($0.005/FC) checked December 14, 2026. Actual prices depend on the applicable agreement. |
 | [About Digital Wallet](https://help.salesforce.com/s/articleView?id=sf.wallet_about.htm&language=en_US&type=5) | Official consumption cards, analytics, consumption tags and license utilization. |
 | [AI Agent Generative AI Usage DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-aiagentgenerativeaiusagedmo-dmo.html) | Field mapping and availability for granular AI usage records. |
+
+- [Tenant Hourly Entitlement Consumption (THEC)](https://help.salesforce.com/s/articleView?id=xcloud.wallet_thec_reference.htm&language=en_US&type=5) — additional reference for processed hourly consumption used in the cumulative v1.0.4 reconciliation; verify field definitions and availability in your org.
+- [Calculation guide](CALCULATION_GUIDE.md) — extension-specific implementation notes and examples, not official documentation.
 
 ## Salesforce: Agentforce Coworker
 
