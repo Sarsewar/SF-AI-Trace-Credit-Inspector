@@ -1,35 +1,38 @@
-# Chrome Web Store listing (v1.0.4 copy-ready candidate)
+# Chrome Web Store Listing (v1.0.5 — Copy-Ready)
 
 ## Name
 AI Trace & Credit Inspector
 
-## Short description
-Local, read-only developer analytics compatible with Salesforce: AI usage, prompt analysis, session traces and estimated costs.
+## Short Description (≤132 chars)
+Local, read-only Salesforce Agentforce & Coworker trace debugger: conversation history, governance, SDO learning & credit insights.
 
 ## Category
 Developer Tools
 
-## Detailed description
-AI Trace & Credit Inspector is a free, independent, experimental developer utility compatible with Salesforce. It combines authorized telemetry and approved CSV/TSV extracts into a local investigation workspace for developers and administrators. The extension uses local rules and calculations to visualize existing logs; it does not invoke AI models or submit data to AI inference services.
+## Detailed Description
+AI Trace & Credit Inspector is a free, independent, 100% local Chrome extension for Salesforce Architects, Developers, and Admins working with Agentforce, Agentforce Coworker, and Data 360. It bridges practical day-to-day gaps in native observability—focusing on Agentforce Coworker pilot evaluation, user-level conversation reconstruction, background AI diagnostics, AI governance, and hands-on SDO / Sandbox learning & debugging—with Flex Credit & Data Cloud consumption tracking as supporting capabilities.
 
-Explore pilot adoption and recurring use cases. Inspect available user-role prompts separately from system instructions, guardrails and assistant responses, subject to the quality of the available trace data. Export approved prompt samples to identify recurring business requests, training opportunities and knowledge gaps. Review usage by user, feature and session, and inspect feedback and sessionless calls.
+All analytics run strictly in browser RAM using local rules and calculations. There is no developer-operated backend, no tracking, no ads, and zero in-extension AI/LLM inference.
 
-Key workflows:
-- Review Coworker adoption, engagement, feedback and user-role prompt samples for authorized pilot analysis.
-- View live account balances where available and compare filtered Production + Sandbox consumption using processed hourly records with event-based fallback. Inspect six structured metering categories, including unclassified non-metered usage and separately identified estimated or unverified metered exposure, burn trends and calculation records. Review local contract rates and multiplier assumptions in a dedicated register; confirm the rate once before the first live fetch in a workspace; subsequent fetches reuse it.
-- Investigate session traces, readable structured LLM responses with raw-response copy, topic and action records, errors, guardrails and feedback. Explore three interactive architecture diagrams with pan, zoom and full-screen viewing.
-- Analyze approved CSV/TSV files offline, or use authorized, read-only live queries where browser-session authentication is permitted. No Apex installation is required.
-- Navigate reorganized dashboards, chart/ledger views, an automatic readiness checklist and searchable glossary. Export selected local reports, prompt transcripts and session timelines in supported CSV, JSON or text formats. Role detection and masking are best-effort.
+### Why Teams Use It Alongside Native Salesforce Tools
+Salesforce already provides Coworker Insights, Digital Wallet, Trust Layer reports, and Sessions & Intents. AI Trace & Credit Inspector complements them where engineers and pilot leads hit everyday friction:
 
-Privacy and permissions: analytics are processed within the browser without a developer-operated backend or advertising. Live mode reads Salesforce session cookies for authenticated requests to the selected authorized organization. The extension may process identifiers, AI prompts, responses, feedback and usage records. No records are sent to the developer by the application. Obtain explicit organizational authorization, including for any exports; do not bypass API or access restrictions. If live access is not permitted, use approved offline extracts instead.
+- **Agentforce Coworker Conversation Reconstruction (Primary Differentiator):** Auto-stitches 10+ fragmented STDM (`ssot__AiAgent*`), Einstein Audit (`GenAI*`), and Coworker (`afcw_*`) DMOs into a single chronological session timeline—and resolves opaque `005...` User IDs to real human names at 0 Data Cloud credits via Core SOQL.
+- **User-Level Prompt & Response History (Primary Differentiator):** Export every human prompt paired chronologically with the agent's response across all sessions for a specific user, cohort, or week (`.txt` / `.json`) for quality review and hallucination audits—or export clean Prompts-Only transcripts (PII-masked) to cluster Top 10 Coworker Topics in your organization's approved enterprise LLM.
+- **Background AI Execution Diagnostics (Primary Differentiator):** Inspect sessionless and background LLM calls (`copilot-p13n`, Prompt Builder previews, Flows, Apex, batch jobs) linked directly from Prompt Architecture into the Unified Timeline and Background Calls view.
+- **Bulk Conversation Export & AI Governance (Primary Differentiator):** Customizable Extract Selector lets you pick from 11 workspace datasets (JSON, CSV, or TXT) with best-effort local PII masking, Einstein Trust Layer Masked vs. Original Diff Compare, toxicity flags, and thumbs up/down feedback triage.
+- **Built for SDO & Sandbox Learning + Debugging:**
+  - **First-Timer `Learn Mode` & `Calm UI`:** Interactive architect coach on every tab with click-to-highlight checkpoints and reduced visual clutter—ideal when exploring an SDO or client Sandbox for the first time.
+  - **Topic Flow Graph, Bottleneck Diagnostics & Sub-Agent FSM Playback:** Interactive topic transition graph, automated ping-pong loop (cycle) and self-retry detection, bottleneck centrality, Containment vs. Escalation KPI, single-topic FSM promotion, and keyboard step playback (`←`/`→` or `J`/`K`).
+  - **STDM Variable Diffs & Collapsible JSON / YAML Tree:** See only `+ Added`, `~ Changed`, and `− Removed` state variables per step (hiding noisy internal keys) and inspect nested payloads as an expandable Tree or YAML.
+  - **Zero-Credit Builder Trace Analyzer:** Paste, drag-drop, or upload Agentforce Builder / DX plan JSON offline to debug agent plans with 0 Data Cloud query credits.
+- **Supporting FinOps & Data 360 Visibility:** Dedicated Data Cloud (Data 360) Features dashboard with >1.5× daily spike detection, Production + Sandbox Digital Wallet reconciliation (THEC / TEUE), and editable local Flex Credit assumptions. *(Note: SDO/Sandbox cost estimates are experimental and for local reference only—always reconcile billing against official Salesforce Digital Wallet and invoices.)*
 
-This is a companion for investigation, not a substitute for official dashboards, invoices, license entitlements or contractual terms. Results may be incomplete or wrong as schemas, metering and pricing change. Queries may incur charges. Independently verify material outputs against Digital Wallet, your contract and invoices. The extension is provided as-is subject to applicable law. It is not affiliated with, sponsored, endorsed or officially supported by Salesforce.
+### Online & Offline Parity — Zero Apex or Connected App Required
+- **Online Mode:** Reuses your authorized Salesforce browser session with 0-credit metadata pre-checks, 30-minute local RAM caching, and lazy session loading to protect Data Cloud query credits.
+- **Offline CSV / Builder Mode:** Includes a built-in 12 SOQL + 5 Data Cloud SQL Query Pack for orgs restricting browser session APIs.
 
-User agreement: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/TERMS.md
-Privacy: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/PRIVACY.md
-References: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/REFERENCES.md
-Support: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues
-
-Development note: this is an independent vibe-coded developer project.
-
-Salesforce, Agentforce, Data Cloud, Data 360, Einstein and Digital Wallet are trademarks of Salesforce, Inc.
+### Privacy & Permissions
+- **Minimal Permissions:** Strictly `cookies` + `tabs` only. Zero `localStorage`, `IndexedDB`, or `chrome.storage` persistence—everything lives in RAM and clears when closed.
+- **Direct HTTPS Only:** Live queries communicate exclusively between your browser and your authorized Salesforce org.
+- **Responsible Use:** Independent experimental community tool by Ankush Sarsewar (MIT License), not affiliated with or endorsed by Salesforce. Use only with organization authorization and review all exports before sharing.

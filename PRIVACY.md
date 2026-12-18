@@ -1,6 +1,6 @@
 # Privacy Policy - AI Trace & Credit Inspector
 
-**Applies to:** v1.0.0–v1.0.4 | **Last updated:** December 17, 2026  
+**Applies to:** v1.0.0–v1.0.5 | **Last updated:** December 18, 2026  
 **Developer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 
 ## Processing and transmission
@@ -9,13 +9,13 @@ The extension has no developer-operated backend, analytics, tracking or crash-re
 
 Offline CSV mode does not discover Salesforce sessions or issue Salesforce API requests within the Inspector workspace. The toolbar popup and page launcher request explicit authorization before attempting cookie discovery to offer live-mode choices. The workspace requires a separate acknowledgement before connecting, importing data or exporting. Acknowledgement is held in memory and is not a durable record of organization consent. User-clicked external links and Chrome-managed update checks are separate from application API traffic; an external site may receive ordinary browser navigation information.
 
-In v1.0.4, live name resolution is limited to relevant license assignments or identifiers observed in loaded telemetry. ID-filtered Salesforce Core queries can retrieve User, Contact and MessagingEndUser names and MessagingSession-to-MessagingEndUser identifiers where authorized. The extension no longer queries the full active-user directory or projects Username for that directory. These values are processed locally. The automatic readiness checklist uses already discovered metadata, permission/assignment evidence and any already loaded balance cards; it adds no usage queries. Manual checklist confirmations remain in memory and reset with the workspace. Glossary content is bundled locally.
+In v1.0.3, live name resolution is limited to relevant license assignments or identifiers observed in loaded telemetry. ID-filtered Salesforce Core queries can retrieve User, Contact and MessagingEndUser names and MessagingSession-to-MessagingEndUser identifiers where authorized. The extension no longer queries the full active-user directory or projects Username for that directory. These values are processed locally.
 
 ## Session and data retention
 
 For live access only, the background service worker reads the Salesforce `sid` cookie for the selected org. Use live access only where approved; the extension does not override organization API access controls. The raw cookie is not returned to Inspector pages or content scripts. A non-bearer SHA-256 fingerprint binds the workspace to the same session; cookie rotation requires reconnecting in a fresh workspace. Extension data and caches are held in memory, not in localStorage, sessionStorage, IndexedDB or chrome.storage. Switching orgs, switching Data Spaces and disconnecting reload the workspace and discard its in-memory data. Disconnecting the extension does not log out of Salesforce or delete its cookies. Closing the tab releases its workspace state; Chrome and the operating system may retain their own diagnostic or memory data.
 
-Exports (including the expanded v1.0.4 TXT and JSON prompt/timeline/burn options) are user-initiated files saved on disk and are not removed automatically by the extension. Prompts, responses, names, identifiers, feedback and billing records may be confidential. PII masking is best-effort, not anonymization. Some reports retain technical identifiers; orphan exports enable best-effort masking by default and mask known identifying fields when enabled. Applicable export flows ask for confirmation and CSV exports neutralize common spreadsheet formula prefixes. Review exports before sharing them.
+Exports are user-initiated files saved on disk and are not removed automatically by the extension. Prompts, responses, names, identifiers, feedback and billing records may be confidential. PII masking is best-effort, not anonymization. Some reports retain technical identifiers; orphan exports enable best-effort masking by default and mask known identifying fields when enabled. Applicable export flows ask for confirmation and CSV exports neutralize common spreadsheet formula prefixes. Review exports before sharing them.
 
 ## Permissions
 

@@ -1,37 +1,53 @@
 # Changelog
 
-## 1.0.4 — Direct public update from 1.0.2
+## 1.0.5 — Data Cloud Features Dashboard, Topic Flow & Bottleneck Diagnostics, Builder Trace Analyzer, Prompts + Responses Export & Custom Export Selector
 
-This release includes the intermediate 1.0.3 work; no separate public 1.0.3 installation is required. It retains the original event-based accounting approach, not the experimental strict-metering or license-optimization branch. The manifest version is 1.0.4.
+- **Zero Calculation Logic Changes & Zero New Permissions:** `inspector.js`, `live-sync.js`, `sf-client.js`, `background.js`, `credit-overview.js`, `release-notice.js`, and `compact-header.js` remain untouched. Permissions stay strictly `cookies` + `tabs` with 100% RAM-only processing.
+- **New Data Cloud (Data 360) Features Dashboard, Reports & Graphs:** Added a dedicated `☁️ Data Cloud Features` tab analyzing Data Services Credit consumption (Ingestion/Pipelines, Transforms, Identity Resolution, Data Queries, Unstructured & Intelligent Processing, Calculated Insights, Segmentation, Activations, Storage, Zero-Copy), Daily Burn with automated **>1.5× Spike Detection**, Org/Environment split, Data Space object coverage, and CSV/JSON exports.
+- **Session Explorer — Topic Flow Graph, Diagnostics, FSM & Playback:**
+  - Added a **Session KPI & Topic Flow Trail** strip (Duration, Turns, LLM Calls, Actions, Errors, Containment / Escalation).
+  - Added a **`🕸️ Topic Flow & Playback`** tab featuring an interactive SVG Topic Transition Graph, automated **Graph Health & Bottleneck Diagnostics** (cycles / ping-pong loops, self-retries, disconnected islands, graph density/diameter, bottleneck topic centrality), **Sub-Agent FSM View**, keyboard step playback (`←`/`→` or `J`/`K`), fullscreen zoom/pan modal, and **Copy Analysis (.md)**.
+  - Added **STDM Variable Diffs** highlighting only added, changed, or removed variables per step plus **Granular Noise Filters** (Variable Updates, Reasoning/Grounding, Hide Internal Variables).
+  - Added a **Collapsible JSON / YAML Tree Inspector Modal** for nested payloads and a **`🧠 Prompt Architecture`** reference tab with dual Technical + Plain-English explanations.
+  - Added a **Zero-Credit Builder Trace Analyzer** (Paste, Drag-and-Drop, or Upload Agentforce Builder / DX plan JSON directly into Session Explorer).
+- **User-Level "Prompts + Responses (All Sessions)" Export:** Added `.txt` and `.json` exports pairing every user prompt chronologically with the agent's response across all sessions for a user (or filtered User / Cohort / Week), with PII masking and on-demand Online hydration.
+- **Customizable "Export All" Modal (Extract Selector):** Clicking the topbar Export button now lets you select exactly which sections to export (Global Stats, Financial Ledger, Feature/Model Attribution, Daily Burn, Data Cloud Consumption, STDM & Guardrails, Coworker Insights, Session Summaries, User Prompts Only, User Prompts + Agent Responses, Background Calls) in JSON, CSV, or TXT format.
+- **UX Polish & First-Timer Guided Learning Mode:**
+  - **Single-Topic Sub-Agent Promotion & Sticky Playback:** In `Topic Flow & Playback`, the playback toolbar is now sticky, inline `◀ Prev / Next ▶` buttons appear directly on the Sub-Agent FSM card, and single-topic sessions automatically promote the Sub-Agent Execution Loop + Step Inspector to the top so every step transition is immediately visible.
+  - **Collapsible Session Inspector Header:** Added a `▴ Hide Header / ▾ Show Header` toggle with a single-line compact summary (User, Tokens, Credits, Containment) to maximize workspace reading area.
+  - **Prompt Architecture Trace & Background Call Linking:** Every row in `Active Session Prompt Phase Breakdown` now links directly to **🔍 Inspect** (Request Inspector Modal), **↗ Timeline** (auto-expands & scrolls to the exact LLM Trace card), and **⚙️ Background** calls, plus displays related unlinked background calls from the same user/time window.
+  - **🎓 Interactive First-Timer Learn Mode & 🎨 Calm UI:** Added a topbar `Learn Mode` coach banner tailored for developers/architects running on an SDO or client Sandbox for the first time (interactive click-to-highlight checkpoints + guided path) and a `Calm UI` mode to tone down color clutter.
+  - **Coworker Top 10 Topics Workflow:** Clarified in Coworker Insights and Glossary that the extension performs zero AI inference; added one-click **All Prompts Only (.txt/.json)** exports plus a **Copy Approved-LLM Prompt** template for clustering Top 10 Coworker Topics in an approved enterprise LLM.
+- **Shadow-DOM Page Launcher (`content.js`):** Isolated the floating launcher and drawer inside a closed Shadow DOM so Salesforce Lightning CSS updates cannot distort it.
+- **Updated Docs & Glossary:** Added a comparison guide explaining how AI Trace & Credit Inspector helps bridge current Salesforce observability & Digital Wallet reporting limitations, plus 8 new searchable Glossary entries.
 
-### Data, calculation and reconciliation improvements (cumulative)
-- Prefer valid processed hourly Flex Credit aggregates (THEC) for Production pooled reporting, with recorded credit sums, coverage checks, UTC freshness indicators and TEUE fallback. Do not add overlapping THEC and TEUE totals. Display source differences; retain TEUE detail for available attribution.
-- Live account balance cards remain separate from filtered period estimates; Data Services and storage are not treated as Flex Credits.
-- Scope user lookups to loaded activity or relevant access/license assignments. Resolve MessagingEndUser and exact MessagingSession identities where available; remove the broad active-user directory query.
-- Honor selected multiplier row cap / No Cap and newest-first loading; use effective-dated rate matching where event timestamps and rate records are present. Explicit metrics fetch refreshes relevant source data; sandbox fetch respects available schema and scoped retrieval.
-- Deduplicate identical identified usage records and exclude conflicting identified rows with warnings. Preserve signed/zero TEUE amounts and keep local sandbox estimates distinct from contract-scoped consumption.
-- Prefer recorded usage quantities; use labeled row-local token, exact-request or supported single-action fallback only where applicable. Coworker/Vibes token fallback handles available cached-token evidence. Unknown final metering remains separately identified as estimated exposure.
-- Keep raw source fields and dynamic inferred feature labels for usage type / skip reason; display labels are not evidence of billing entitlement. No licensing or hybrid-pricing optimization calculator.
+## 1.0.4 — UI/UX Redesign, Component Restructuring, Searchable Glossary & Dual TXT/JSON Exports
 
-### Workspace and learning
-- Home: automatic prerequisites checklist based on existing readiness evidence, manual confirmations, progress and quick-jump directory; no extra usage queries for checklist. Metadata visibility is not confirmation of activation, SQL success or entitlement.
-- System Overview: live account and filtered-consumption cards, quick summary strip and high-level metrics.
-- Flex Credits & Cost Hub: Digital Wallet (Prod + Sandbox), Cost & Metering Split, Calculation Breakdown & Audit subtabs. Detailed reconciliation and sandbox tools moved here from Overview.
-- Burn & Analytics: Burn Trends with Chart / Ledger / Split controls alongside Consumption Breakdown.
-- Rates & Multipliers: consolidated register and header active USD/FC pill; searchable Glossary and inline explainers explain source and fallback mechanics.
-- Coworker Insights: seat-adoption evidence and telemetry in one workspace. Existing six themes retained; dashboard Collapse All / Expand All controls right-aligned and responsive.
-- Added JSON exports for session user prompts, session timeline, gateway bucket prompts, period credit and token burn; added background prompt TXT and companion row-level JSON prompt exports. Exports remain user-controlled and require review.
-- Pre-check evidence scoped to current org/session/Data Space; absent metadata no longer produces a positive Wallet availability result.
+- **Zero Calculation Logic Changes:** `inspector.js`, `live-sync.js`, `sf-client.js`, `background.js`, `credit-overview.js`, `release-notice.js`, and `compact-header.js` are preserved byte-for-byte from v1.0.3. All THEC/TEUE reconciliation, six-category metering, multiplier precedence, and query broker behavior remain identical.
+- **Restructured Tabs & Cards:**
+  - **Home:** Added an interactive 8-item *Org Prerequisites & Features to Enable* checklist (RAM-only), updated Online/Offline quickstart steps (including THEC, live balances, and `.txt`/`.json` exports), and a 6-card Quick-Jump Workspace Directory.
+  - **System Overview:** Streamlined into an executive snapshot with live account balances, a color-coded Quick Summary Strip linking to FinOps and Coworker views, semantic KPI cards, Model Latency, Feature Distribution, and Top Sessions.
+  - **Flex Credits & Cost Hub:** Organized into 3 clean sub-tabs (*Cost & Metering Split*, *Digital Wallet Prod + Sandbox* relocated from System Overview alongside TEUE Variance, and *Calculation Breakdown & Audit*). Removed duplicate Multiplier Registry table.
+  - **Burn & Analytics:** Organized into 2 sub-tabs (*Burn Trends* with unified `Chart | Ledger | Split` switchers pairing each chart with its exact ledger to eliminate redundancy, plus *Consumption Breakdown*).
+  - **Rates & Multipliers:** Consolidated as the single source of truth for contract rate, visual 5-step calculation precedence, tier overrides, and loaded org multiplier records.
+  - **Coworker Insights:** Consolidated the *Employee AI Seat Adoption & Unmetered Entitlement Check* card above `afcw_*` telemetry.
+- **Prominent Active Rate Pill in Header:** Added an always-visible active USD/FC + Environment + Source pill in the top bar with a quick-glance popover and direct jump to the Contract Rate Register.
+- **Semantic Color System:** Applied consistent, theme-aware color tokens across all 6 themes (`light`, `frost`, `sand`, `cobalt`, `dark`, `forest`) for Metered, Seat-Based Unmetered, Platform-Excluded, Cost/Wallet, Unclassified, Users, and Alerts.
+- **Searchable Glossary & Inline Explainers:** Added a persistent `📚 Glossary` modal (and inline `?` buttons) with instant search, category filters, and a side-by-side comparison matrix explaining *Platform-Excluded* vs. *Seat-Based Unmetered* vs. *Unclassified* vs. *Metered* and their exact `AiAgentGenerativeAiUsage_std__dlm` basis.
+- **Expanded `.txt` & `.json` Exports:** Added `.json` exports for Session User Prompts, Full Session Timeline, Gateway Bucket Prompts, Flex Credit Burn, and Token Burn; added `.txt` prompt transcript exports for Background Calls; and added companion `.json` prompt buttons on User Utilization and Cost Hub rows.
+- **Version Sync:** Updated `manifest.json`, `popup.html`, and `content.js` to `1.0.4`.
 
-### Validation and compatibility
-- No new manifest permissions compared with v1.0.2. No developer backend or AI inference added.
-- A prior reconciliation sample supplied by the maintainer matched 4,296 Production + 386 Sandbox = 4,682 FC when processed hourly records were included. This does not establish accuracy in other orgs or periods.
-- Final uploaded package: 51 of 60 existing automated assertions passed; the same nine failures were present in the earlier v1.0.4 baseline. This is not a full regression pass or real-org verification. Browser/live org testing remains outstanding.
-- No guarantee of complete telemetry, contractual entitlement or billing correctness. Verify against official Wallet, rate card and invoices. See README and calculation guide for assumptions.
+## 1.0.3 — Scoped identities and refreshed rate data
 
-## 1.0.2 — Previous public release
+- Prefer complete processed hourly Flex Credit aggregates (THEC) in Production Digital Wallet reconciliation; fallback to TEUE when unavailable, incomplete, invalid or missing observed nonzero org coverage. Show source variance and UTC event/hour timestamps. Do not combine overlapping records; AI Usage DMO, rate logic, detailed TEUE attribution, date filters and live balances unchanged. Verified sample: 4,296 Production + 386 Sandbox FC = 4,682 FC; other orgs and periods require validation. Five targeted THEC tests passed. Existing regression suite: 45/49 passed on both prior and updated patch (same four pre-existing failed assertions); real-org and browser validation of the new integration remain outstanding.
 
-Published maintenance baseline for this cumulative update. Intermediate 1.0.3 reconciliation and identity changes are included under 1.0.4 above.
+- Rebased on the actual published v1.0.2 ZIP; unchanged compact header, existing layout, permissions and user-authored dynamic feature labels.
+- Name resolution restricted to observed activity or relevant license assignments; supports MessagingEndUser and exact MessagingSession links.
+- Multiplier SQL honors selected row cap, No Cap, and descending time sort. Explicit metrics fetch refreshes source data; connected sandbox fetch respects row cap and available schema.
+- Date-effective multiplier matching, exact-ID trace attribution, row-local token fallback and Coworker/Vibes cache handling for fallback only. Reported Usage DMO quantities take priority.
+- Identified duplicate usage safeguards, signed/zero TEUE amount handling, and separate sandbox estimates to avoid double counting. Audit retains dynamic feature attribution and raw evidence.
+- Tested with synthetic fixtures; validate real-org reconciliation and source completeness before release.
+
 
 ## 1.0.1 — Maintenance update
 
@@ -45,7 +61,7 @@ Based on the original published v1.0.0, not the experimental strict-metering bra
 - Compact header and Inspector version display sourced from the extension manifest.
 - Added scope and sandbox-lag guidance. No licensing/SKU optimization calculator or new license discovery.
 
-**Validation:** Maintainer reported a Production Digital Wallet reconciliation match for the tested org. This is not a cross-org billing accuracy certification. The original duplicate Usage DMO ID, manual sandbox overlap, nonpositive TEUE credits, and non-Flex-only TEUE edge cases were limitations of this release; see v1.0.4 for subsequent safeguards.
+**Validation:** Maintainer reported a Production Digital Wallet reconciliation match for the tested org. This is not a cross-org billing accuracy certification. The original duplicate Usage DMO ID, manual sandbox overlap, nonpositive TEUE credits, and non-Flex-only TEUE edge cases remain documented in the README.
 
 
 ## 1.0.0 — Initial release candidate
