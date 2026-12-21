@@ -1,12 +1,20 @@
 # Changelog
 
-## 1.0.6 — Coworker execution & licensing (Beta candidate; not yet verified as published)
+## 1.0.7 — Trace linkage, Coworker evidence and offline reliability
+
+- Replace the workspace-wide Graph Health gauge with **Session Trace Linkage Coverage**: weighted resolved explicit references, excluding sessionless, unscoped, synthetic and heuristic-only references; missing headers or applicable references show N/A. Topic Flow topology diagnostics remain separate.
+- Preserve established usage calculations and rates. Flag generic unknown usage types and same-ranked conflicting effective rate records as unpriced; no assumed standard-prompt charge.
+- Separate Flex Credits, Data Services Credits, Einstein Requests and storage; remove repeated identified Wallet rows and exclude conflicting identities. Preserve zero and signed adjustments.
+- Coworker scorecard uses distinct observed users, deduplicated query/result evidence, conservative delegation, current assignment evidence, direct-usage scenarios and group-level repeated-query review with text hidden by default. No AI inference, no automatic entitlement detection or child-cost aggregation.
+- Offline CSV/TSV replacement is transactional, with per-file recognition counts, unsupported/empty extract warnings and prior dataset restoration on failure. Added grouped THEC import via SQL Pack 6. Clear stale identity, entitlement and sandbox state between batches.
+- Core and Tooling SOQL pagination fails closed on missing/repeated continuation locators; current assignment checks refresh. No new permissions or external services.
+- 89 automated mock/fixture tests pass; see validation report for migrated legacy tests, known limits and manual Chrome/org checklist.
+
+## 1.0.6 — Coworker execution & licensing
 
 - Rebased on the supplied v1.0.5 ZIP; original navigation, home screen, popup styles, themes, and credit engine retained. No Visual Lab.
 - Coworker execution layer: license pathways and current assignment checks, pilot direct prompt scenario, skill/search/delegation steps in Unified Timeline, explicit or conservative inferred hand-offs, same-org exact Data 360 Wallet references.
-- Core SOQL now checks both unmetered permission pathways; optional TEUE identifiers are fetched only when available in discovered schema. No additional automatic Data Cloud query calls for the new views. Data Services Credit dashboard excludes other cards and unknown amounts.
-- Updated docs distinguish Overall Graph Health from billing accuracy. The existing health score behavior is unchanged.
-- Validation: 7/7 new targeted tests; 60/69 older tests pass on each baseline and candidate (same nine existing failures). Live org/browser testing is pending; see [validation notes](VALIDATION_1.0.6.md).
+- Core SOQL now checks both unmetered permission pathways; optional TEUE identifiers are fetched only when available in discovered schema. No additional Data Cloud queries. Data Services Credit dashboard excludes other cards and unknown amounts.
 
 ## 1.0.5 — Data Cloud Features Dashboard, Topic Flow & Bottleneck Diagnostics, Builder Trace Analyzer, Prompts + Responses Export & Custom Export Selector
 

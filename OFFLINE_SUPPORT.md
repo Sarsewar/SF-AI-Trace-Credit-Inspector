@@ -1,0 +1,34 @@
+# Online and offline support — v1.0.7
+
+The extension runs the same local analytics engine in both modes. Offline does not require a Salesforce login, API access, an internet connection, a developer backend or an AI model. **Offline can analyze only what you have already loaded.** An empty or missing extract is not evidence of zero usage.
+
+| Capability | Online mode | Offline CSV/TSV mode |
+|---|---|---|
+| Usage estimates, six-way metering split, rate register, cost, daily/weekly/monthly burn and audit | Fetch permitted data | Same calculations with corresponding CSV/TSV; set the correct environment, reporting timezone and contract rate |
+| Session explorer, user/agent attribution, prompt and response extraction, background calls, topic flow, STDM trace charts | Fetch permitted headers/steps/payloads; lazy-load details | Analyze only supplied session, user, message, step, gateway and generation extracts; no missing-payload hydration |
+| Coworker query, result, interaction, feedback and execution scorecard | Optional telemetry layer | SQL Pack 3–5 plus relevant Usage and STDM extracts |
+| Skill review, repeated-query opportunities and direct-usage cost scenario | With sufficient telemetry | Same local analysis; repeated exact normalized text, not AI topic clustering; no seat assignment claims |
+| Delegation evidence | Explicit references or conservative inferred matches among loaded sessions | Same with sufficient loaded sessions and payloads; cannot fetch child sessions |
+| Wallet consumption and Data Services Credit analytics | Production with accessible Wallet source(s) | Import approved TEUE and/or valid grouped processed THEC; Data Services detail requires appropriate TEUE |
+| Processed hourly (THEC) Flex Credit reconciliation | Permitted grouped query | SQL Pack 6 grouped extract only; raw hourly records are not accepted |
+| Builder Trace Analyzer | Local pasted/uploaded plan JSON | Fully local, identical |
+| Local exports (CSV/JSON/TXT where offered) | Loaded records; optional explicitly approved hydration | Loaded records only; no retrieval |
+| Live account entitlement, live Wallet balances, entitlement/permission precheck | Requires authorized connected org and source access | **Not supported** |
+| Current Coworker access and unmetered permission checks, current assignment-based adoption/review candidates | Authorized current Core SOQL snapshot | **Not supported**; observed telemetry adoption is available, not seat/assignment adoption |
+| Data Space discovery, org discovery, API queries, refresh, pull from open sandbox tabs | Authorized connected mode | **Not supported** |
+| Automatic historical license/trial detection, definitive leakage flags, Einstein Requests pricing, exact child-cost attribution without reference evidence | **Not supported** | **Not supported** |
+
+## Quick start
+
+1. Open the extension menu → **Offline CSV Mode** and accept the workspace terms.
+2. If extracts are not already available, open **SQL Pack** (12 SOQL + 6 SQL queries). Run applicable queries separately from the extension using an authorized export tool in the correct org and Data Space. Those *external* queries may incur charges.
+3. Use one consistent org/workspace and date range for telemetry. Keep the approved cross-org Wallet reporting scope explicit and use the same UTC half-open date bounds for TEUE and grouped THEC. Edit the SQL 6 placeholders before executing. Do not cap or truncate the grouped THEC results.
+4. Select all related CSV/TSV extracts together from **Upload CSV / TSV**. A successful batch replaces the prior dataset; prior names, assignments and manually entered sandbox usage do not carry over. Unsupported or empty extracts are reported. If no recognized rows load or processing fails, the prior data is retained.
+5. Set Rates & Multipliers (contract USD/FC, environment and reporting timezone). Use the same time zone as official reporting before comparing daily buckets.
+6. Check Diagnostics → Session Trace Linkage Coverage and per-file recognition counts; inspect coverage warnings and missing layers. Export only authorized results.
+
+The extension cannot establish that a CSV covers the complete reporting period, Data Space, or entitlement scope. A recognized file or valid row does not certify validity of all fields. THEC and TEUE are independent sources; do not add them. Processed hourly groups are preferred only when they pass validation/observed coverage checks. Do not upload overlapping extracts with inconsistent identifiers or date ranges.
+
+**When an online session expires:** already-loaded records can still be analyzed and exported locally; fetching and live checks require reconnecting. Use a separate offline workspace for new imports. The extension keeps analytical data in browser-tab memory; closing/reloading the tab clears it. Save authorized exports if needed.
+
+See [Calculation Guide](CALCULATION_GUIDE.md), [Coworker Guide](COWORKER_GUIDE.md), [Privacy](PRIVACY.md) and [Terms](TERMS.md).

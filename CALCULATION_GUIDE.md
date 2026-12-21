@@ -1,6 +1,6 @@
-# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.6 Beta candidate)
+# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.7)
 
-This guide describes the **local implementation in the v1.0.6 candidate**, rebased on v1.0.5. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
+This guide describes the **local implementation in the v1.0.7 release**, based on the rebased v1.0.6 package. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
 
 ## 1. Start with the correct number
 
@@ -146,28 +146,32 @@ For example, 9,634 / 300,000 gives 3.21% used and 290,366 remaining. These accou
 6. In sandbox, SDO or trial orgs without Wallet records, use available telemetry and clearly labeled local estimates. If no telemetry is recorded, no conclusion about charges can be made from an empty dashboard.
 7. For reporting: disclose source, date range, environment, filters, estimated vs reported values, configuration and coverage. Export only authorized data and redact confidential information before sharing.
 
-## 6. Coworker execution and Data 360 (v1.0.6)
+## 6. Coworker execution and Data 360 (v1.0.7)
 
 See the [Coworker guide](COWORKER_GUIDE.md) for assignment pathways, illustrative pilot scenarios and the evidence states used for delegation. Linked child session estimates stay separate from the parent ledger; a potential match never increases the parent billed estimate.
 
-The dedicated Data Cloud Features view includes only recognized Data Services Credit cards with a reported finite amount or recorded usage × recorded positive multiplier. It excludes storage, legacy Einstein Requests, Flex Credit and unknown cards from this chart. A Data 360 query may be charged via other cards under certain contracts, so this is not a total of all Data 360 costs. In Unified Timeline, a Data 360 Wallet row must match a known session or request reference and reporting organization; a matching timestamp or feature is insufficient. No exact rows means no attribution evidence, not necessarily zero credit consumption.
+The dedicated Data Cloud Features view includes only recognized Data Services Credit cards with a reported finite amount or recorded usage × recorded non-negative multiplier. It excludes storage, legacy Einstein Requests, Flex Credit and unknown cards from this chart. A Data 360 query may be charged via other cards under certain contracts, so this is not a total of all Data 360 costs. In Unified Timeline, a Data 360 Wallet row must match a known session or request reference and reporting organization; a matching timestamp or feature is insufficient. No exact rows means no attribution evidence, not necessarily zero credit consumption.
 
 The daily spike flag compares loaded dated Data Services Credit day totals to 1.5 times their average. A missing calendar day is not assumed zero. It is a heuristic alert, not a charge forecast or a health certification.
 
-## 7. Overall Graph Health (current behavior)
+## 7. Session Trace Linkage Coverage
 
-This is trace linkage coverage, not a billing accuracy or security score.
+This is a reference-resolution measure of the loaded trace, not a billing accuracy, response quality, topology or security score.
 
 ```text
-Gateway linkage % = linked gateway requests / loaded gateway request count × 100
-Message linkage % = linked messages / loaded message count × 100
-Overall Graph Health = (gateway linkage % + message linkage %) / 2
+Eligible gateway = unique loaded gateway requests with explicit session references
+Eligible messages = unique loaded messages with a session or interaction reference
+Resolved = a unique explicit session reference resolves to a loaded session header
+Coverage % = 100 × (resolved gateway + resolved messages)
+                   / (eligible gateway + eligible messages)
 ```
 
-The current code uses 0% if a denominator is zero. Rates are rounded to one decimal before averaging; the ring shows a rounded integer. For example, 16% gateway linkage and no loaded messages yields 8%. Valid sessionless requests, skipped layers, incomplete queries and lazy loading can depress the score. The gauge does not establish the accuracy of credit estimates, agent answers, topic transitions, or security. Inspect loaded counts, orphan records and Query Log before drawing conclusions. No code change to the score is included in this candidate.
+Missing session headers or zero eligible references produce **N/A**; an available layer is not averaged with an absent layer. Background/sessionless, records without a session anchor, usage-only synthetic gateway rows, and heuristic-only associations do not inflate the denominator. Conflicting references are unresolved; an explicit reference to an unloaded session remains a gap. Example: 2/4 gateway references and 1/2 message references yield 3/6 = 50%. A high score is not proof of complete retrieval. Consult source counts, coverage warnings, query caps, and scope. Topic Flow Graph diagnostics remain a distinct topology metric.
 
-## 8. Candidate validation
+## 8. Data quality changes and verification
 
-Synthetic tests preserve 2,548 metered estimated FC and 586 seat-based hypothetical equivalents in the fixture. Seven new tests pass, and nine older failures reproduce on both v1.0.5 and the rebased candidate. This is not live Salesforce reconciliation or a fixed percentage accuracy guarantee.
+Known metering tiers, quantity precedence, contracted price, environment-specific assumptions and historical rates remain supported. Unsupported generic usage is unpriced; conflicting equally ranked effective DLO rates are not resolved by row order. Explicit zero and signed Wallet adjustments are preserved; repeated identical event IDs are deduplicated and conflicting IDs are excluded. Derived amounts from incomplete legacy Wallet exports are estimates, not invoice values. Different Wallet units are never summed as Flex Credits.
 
-See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md) and [Validation](VALIDATION_1.0.6.md). Use current official billing documentation for contract and pricing decisions.
+The v1.0.7 fixture checks preserve 2,548 metered estimated FC and 586 seat-equivalent FC in the store fixture, plus 2,474 and 586 respectively in the demo fixture. The migrated regression suite and additional targeted tests pass; see [validation](VALIDATION_1.0.7.md) for test scope and remaining live verification. See [offline support](OFFLINE_SUPPORT.md) for the grouped THEC extract and offline limitations.
+
+See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.

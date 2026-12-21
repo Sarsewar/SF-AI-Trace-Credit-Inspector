@@ -1,6 +1,6 @@
 # Privacy Policy - AI Trace & Credit Inspector
 
-**Applies to:** v1.0.5 and v1.0.6 Beta candidate | **Last updated:** December 21, 2026  
+**Applies to:** v1.0.0–v1.0.3 | **Last updated:** December 17, 2026  
 **Developer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 
 ## Processing and transmission
@@ -9,7 +9,7 @@ The extension has no developer-operated backend, analytics, tracking or crash-re
 
 Offline CSV mode does not discover Salesforce sessions or issue Salesforce API requests within the Inspector workspace. The toolbar popup and page launcher request explicit authorization before attempting cookie discovery to offer live-mode choices. The workspace requires a separate acknowledgement before connecting, importing data or exporting. Acknowledgement is held in memory and is not a durable record of organization consent. User-clicked external links and Chrome-managed update checks are separate from application API traffic; an external site may receive ordinary browser navigation information.
 
-Live name resolution is limited to relevant license assignments or identifiers observed in loaded telemetry. ID-filtered Salesforce Core queries can retrieve User, Contact and MessagingEndUser names and MessagingSession-to-MessagingEndUser identifiers where authorized. The extension no longer queries the full active-user directory or projects Username for that directory. These values are processed locally. In the v1.0.6 candidate, authorized Core SOQL checks can also read Coworker access-group, permission set license and unmetered permission set assignment evidence. The execution view processes available Skill/hand-off payloads, session and request identifiers and Wallet records; it does not change assignments, invoke an agent or send personal data to the maintainer. The pilot simulator uses locally entered seat, period and price assumptions. No additional host or browser permissions are requested.
+In v1.0.3, live name resolution is limited to relevant license assignments or identifiers observed in loaded telemetry. ID-filtered Salesforce Core queries can retrieve User, Contact and MessagingEndUser names and MessagingSession-to-MessagingEndUser identifiers where authorized. The extension no longer queries the full active-user directory or projects Username for that directory. These values are processed locally.
 
 ## Session and data retention
 
@@ -41,6 +41,6 @@ You must obtain explicit organization authorization and an appropriate lawful ba
 
 ## Chrome Web Store Limited Use
 
-AI Trace & Credit Inspector's use of information received through Chrome APIs is intended to adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements: the implementation uses data for its disclosed local Salesforce analytics and reporting purpose, not for advertising, resale, or lending. The publisher must independently verify these statements against the final distributed build and its Chrome Web Store disclosures. User acknowledgements do not waive the developer's independent obligations.
+AI Trace & Credit Inspector's use of information received through Chrome APIs is intended to adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements: the implementation uses data for its disclosed local Salesforce analytics and reporting purpose, not for advertising, resale, or lending. Before public submission, the publisher must confirm compliance and publish the affirmative Limited Use certification consistent with the final distribution and actual practices. User acknowledgements do not waive the developer's independent obligations.
 
-The first live fetch in each workspace requires rate review. The confirmed rate and acknowledgement are held in memory for subsequent fetches; edits update the active local rate. A new workspace clears them. The application does not persist or transmit that rate to the developer or modify the Salesforce contract. Uploaded Builder/DX JSON and candidate session matching are processed locally; external topic clustering is a separate user-controlled action requiring organizational approval. Masked generated responses are not guaranteed to exist in Coworker audit data.
+The first live fetch in each workspace requires rate review. The confirmed rate and acknowledgement are held in memory for subsequent fetches; edits update the active local rate. A new workspace clears them. The application does not persist or transmit that rate to the developer or modify the Salesforce contract.
