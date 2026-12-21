@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6 — Coworker execution & licensing (Beta candidate; not yet verified as published)
+
+- Rebased on the supplied v1.0.5 ZIP; original navigation, home screen, popup styles, themes, and credit engine retained. No Visual Lab.
+- Coworker execution layer: license pathways and current assignment checks, pilot direct prompt scenario, skill/search/delegation steps in Unified Timeline, explicit or conservative inferred hand-offs, same-org exact Data 360 Wallet references.
+- Core SOQL now checks both unmetered permission pathways; optional TEUE identifiers are fetched only when available in discovered schema. No additional automatic Data Cloud query calls for the new views. Data Services Credit dashboard excludes other cards and unknown amounts.
+- Updated docs distinguish Overall Graph Health from billing accuracy. The existing health score behavior is unchanged.
+- Validation: 7/7 new targeted tests; 60/69 older tests pass on each baseline and candidate (same nine existing failures). Live org/browser testing is pending; see [validation notes](VALIDATION_1.0.6.md).
+
 ## 1.0.5 — Data Cloud Features Dashboard, Topic Flow & Bottleneck Diagnostics, Builder Trace Analyzer, Prompts + Responses Export & Custom Export Selector
 
 - **Zero Calculation Logic Changes & Zero New Permissions:** `inspector.js`, `live-sync.js`, `sf-client.js`, `background.js`, `credit-overview.js`, `release-notice.js`, and `compact-header.js` remain untouched. Permissions stay strictly `cookies` + `tabs` with 100% RAM-only processing.

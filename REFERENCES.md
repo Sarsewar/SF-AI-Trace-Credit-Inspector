@@ -1,6 +1,6 @@
 # Public references and source provenance
 
-**Existing reference register reviewed:** 2026-12-14. v1.0.4 THEC link added on 2026-12-17 from the supplied release documentation; links not comprehensively revalidated in this update. URLs are for independent verification; documentation may be updated or moved by its owner. Inclusion does not imply Salesforce sponsorship, approval or certification. Public availability alone is not a grant of permission to redistribute content. Use the current version applicable to your org, contract, region and API release.
+**Reference register updated:** 2026-12-21. Selected Coworker data, licensing and Wallet links reviewed; older references are retained for verification. URLs are for independent verification; documentation may be updated or moved by its owner. Inclusion does not imply Salesforce sponsorship, approval or certification. Public availability alone is not a grant of permission to redistribute content. Use the current version applicable to your org, contract, region and API release.
 
 ## Salesforce: usage, metering and billing
 
@@ -13,13 +13,15 @@
 | [About Digital Wallet](https://help.salesforce.com/s/articleView?id=sf.wallet_about.htm&language=en_US&type=5) | Official consumption cards, analytics, consumption tags and license utilization. |
 | [AI Agent Generative AI Usage DMO](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-si-aiagentgenerativeaiusagedmo-dmo.html) | Field mapping and availability for granular AI usage records. |
 
-- [Tenant Hourly Entitlement Consumption (THEC)](https://help.salesforce.com/s/articleView?id=xcloud.wallet_thec_reference.htm&language=en_US&type=5) — additional reference for processed hourly consumption used in the cumulative v1.0.4 reconciliation; verify field definitions and availability in your org.
-- [Calculation guide](CALCULATION_GUIDE.md) — extension-specific implementation notes and examples, not official documentation.
-
 ## Salesforce: Agentforce Coworker
 
 | Reference | Why it matters |
 |---|---|
+| [Coworker billing considerations](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-billing-considerations.html) | Dedicated seat, Agentforce seat, usage-based, trial, delegated work and indexing distinctions. |
+| [Add or remove Coworker user access](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-manage-user-access.html) | Different permission assignment requirements; current assignment evidence is not historical billing. |
+| [Monitor Coworker consumption](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-monitor-consumption.html) | Wallet tag scope and separate Data 360 usage types. |
+| [Review Coworker responses](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-query-audit-trail.html) | Audit joins and response availability. |
+| [Coworker chat history](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-resume-rename-delete-chats.html) | Resumed and deleted chats; UI history and audit retention differ. |
 | [Coworker data and architecture](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-data.html) | Session tracing objects, incomplete columns, steps and delegation/skill telemetry. |
 | [Query Coworker usage and adoption data in Data 360](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-query-usage-data.html) | Authorized usage and adoption analysis, active users, usage frequency and reporting. |
 | [Monitor Agentforce Coworker metrics](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-a-monitor-home.html) | Official overview of adoption, responses and credit monitoring. |
@@ -57,7 +59,7 @@ The existing illustrative ERDs were inspired by the [SF Explorer community model
 - [Chrome Web Store Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies)
 - [Chrome Web Store Limited Use Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 - [Chrome Web Store Impersonation and Intellectual Property Policy](https://developer.chrome.com/docs/webstore/program-policies/impersonation-and-intellectual-property)
-- [MIT license text](LICENSE.txt) in the extension distribution; the public documentation repository retains its own existing MIT license.
+- [MIT license text](LICENSE) in the public documentation repository; the extension distribution includes its applicable license.
 
 Public references inform its implementation; this is not a representation that every implementation decision is an official Salesforce recommendation or that every third-party right has been cleared. All product names are used for identification of interoperability or the relevant data source. Salesforce, Agentforce, Data Cloud, Data 360, Einstein and Digital Wallet are trademarks of Salesforce, Inc.
 

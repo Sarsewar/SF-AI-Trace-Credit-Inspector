@@ -1,6 +1,6 @@
-# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.4)
+# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.6 Beta candidate)
 
-This guide describes the **local implementation in the supplied v1.0.4 release**, a direct update from v1.0.2. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
+This guide describes the **local implementation in the v1.0.6 candidate**, rebased on v1.0.5. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
 
 ## 1. Start with the correct number
 
@@ -81,11 +81,11 @@ Non-metered equiv = seat_saved + platform_excluded + unclassified_unmetered
 Gross equivalent  = metered exposure + non-metered equivalent
 ```
 
-Only the official billing sources establish actual booked consumption and contractual treatment. Hypothetical equivalents are not realized savings. Hybrid orgs can contain both metered and unmetered events; the tool classifies events rather than estimating contract seat costs. Existing Coworker assignment evidence is useful for adoption context, not a substitute for the final event flag.
+Only the official billing sources establish actual booked consumption and contractual treatment. Hypothetical equivalents are not realized savings. Hybrid orgs can contain both metered and unmetered events; the core ledger classifies events rather than estimating contract seat costs. The separate v1.0.6 scenario model uses manually entered price and scope assumptions and does not change the ledger. Current assignment evidence is not proof of contractual or historical eligibility.
 
 ### Feature and user attribution
 
-Reported DMO feature, exact-request gateway feature where present, then available agent/action/template evidence are preferred for feature reporting. Otherwise the breakdown can display an inferred label using the actual usage type and skip reason, with the metering status. This supports new reason strings without treating them as recognized exemption codes. Missing information can remain Unknown Feature. Display labels are not rate or entitlement evidence. Raw feature and inferred attribution are separate audit fields.
+Reported DMO feature, exact-request gateway feature where present, then available agent/action/template evidence are preferred for feature reporting. Otherwise the breakdown may show a labeled inference if supported contextual evidence exists, or Unknown Feature. A new skip reason alone does not establish an attribution or exemption. Display labels are not rate or entitlement evidence. Raw feature and inferred attribution are separate audit fields.
 
 Identity lookups are scoped to known activity or relevant Coworker assignments; supported User, Contact, MessagingEndUser and exact MessagingSession relations are resolved where permissions permit. Unknown/ambiguous IDs or incomplete joins can remain unattributed; inspect source fields and avoid attributing anonymous activity to a person without evidence.
 
@@ -146,4 +146,28 @@ For example, 9,634 / 300,000 gives 3.21% used and 290,366 remaining. These accou
 6. In sandbox, SDO or trial orgs without Wallet records, use available telemetry and clearly labeled local estimates. If no telemetry is recorded, no conclusion about charges can be made from an empty dashboard.
 7. For reporting: disclose source, date range, environment, filters, estimated vs reported values, configuration and coverage. Export only authorized data and redact confidential information before sharing.
 
-See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md) and [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.
+## 6. Coworker execution and Data 360 (v1.0.6)
+
+See the [Coworker guide](COWORKER_GUIDE.md) for assignment pathways, illustrative pilot scenarios and the evidence states used for delegation. Linked child session estimates stay separate from the parent ledger; a potential match never increases the parent billed estimate.
+
+The dedicated Data Cloud Features view includes only recognized Data Services Credit cards with a reported finite amount or recorded usage × recorded positive multiplier. It excludes storage, legacy Einstein Requests, Flex Credit and unknown cards from this chart. A Data 360 query may be charged via other cards under certain contracts, so this is not a total of all Data 360 costs. In Unified Timeline, a Data 360 Wallet row must match a known session or request reference and reporting organization; a matching timestamp or feature is insufficient. No exact rows means no attribution evidence, not necessarily zero credit consumption.
+
+The daily spike flag compares loaded dated Data Services Credit day totals to 1.5 times their average. A missing calendar day is not assumed zero. It is a heuristic alert, not a charge forecast or a health certification.
+
+## 7. Overall Graph Health (current behavior)
+
+This is trace linkage coverage, not a billing accuracy or security score.
+
+```text
+Gateway linkage % = linked gateway requests / loaded gateway request count × 100
+Message linkage % = linked messages / loaded message count × 100
+Overall Graph Health = (gateway linkage % + message linkage %) / 2
+```
+
+The current code uses 0% if a denominator is zero. Rates are rounded to one decimal before averaging; the ring shows a rounded integer. For example, 16% gateway linkage and no loaded messages yields 8%. Valid sessionless requests, skipped layers, incomplete queries and lazy loading can depress the score. The gauge does not establish the accuracy of credit estimates, agent answers, topic transitions, or security. Inspect loaded counts, orphan records and Query Log before drawing conclusions. No code change to the score is included in this candidate.
+
+## 8. Candidate validation
+
+Synthetic tests preserve 2,548 metered estimated FC and 586 seat-based hypothetical equivalents in the fixture. Seven new tests pass, and nine older failures reproduce on both v1.0.5 and the rebased candidate. This is not live Salesforce reconciliation or a fixed percentage accuracy guarantee.
+
+See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md) and [Validation](VALIDATION_1.0.6.md). Use current official billing documentation for contract and pricing decisions.
