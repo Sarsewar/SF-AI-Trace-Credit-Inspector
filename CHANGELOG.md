@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.8 — Consolidated 3-Tab Session Inspector & Redesigned Session Architecture
+
+- **Consolidated 3-Tab Session Inspector:** Streamlined Session Inspector from 6 tabs down to 3 (`📜 Unified Timeline`, `🕸️ Topic Flow & Playback`, and `🏗️ Session Architecture`) by integrating **Token & Credit Waterfall**, **Prompt Architecture & Related Background Calls**, and **Variables Payload** as deep-dive sub-tabs directly inside `Session Architecture`.
+- **Redesigned Session Architecture Workspace (`session-architecture.js` / `.css`):**
+  - Added a **4-Stat Sparkline KPI Strip** (Session Duration, Total Tokens, Metered Estimate FC, Unmetered Equivalent FC).
+  - Preserved and restyled V1.0.7's **Recorded Components** topology diagram with zoom and one-click jump to each component's first recorded event.
+  - Upgraded the Execution Map to a **3-Lane Interactive Swimlane Map** (*Conversation*, *Reasoning & Trust*, *Tools & Actions*) with Bezier step paths, future dashed states, metered/unmetered/unpriced credit badges, fullscreen focus mode, keyboard playback (`←`/`→`/`Space`), and a local **Running Credit Ticker** (exact timed request-linked events only; excluded estimates displayed separately).
+  - Added a **Split Event List + Step Detail Inspector** with search, category filters (*Metered*, *Unmetered*, *LLM calls*, *Conversation*, *Tools*, *Errors / Unpriced*), token split bar, and direct links to Full Request Inspector and Unified Timeline.
+- **Preserved core engines and permissions:** The original accounting, THEC/TEUE reconciliation, Coworker evidence, live query and offline import engine files are unchanged from v1.0.7. The manifest changes only the version; existing permissions and host scope remain unchanged.
+- **Playback credit display correction:** Excluded gateway estimates never enter metered or unmetered playback totals, event badges or linked-row sparklines. Excluded and unpriced evidence remains visible; standalone rows remain in the canonical waterfall.
+- **Rates & Multipliers — Action Cost Estimator:** Local comparison of flat text-action and applicable 10K eligible-token assumptions, monthly/annual cost, retries, environment and editable scenario rates. Optional loaded-session action billing evidence distinguishes observed steps, recorded quantities, inferred quantities and prompt units. The estimator does not change the canonical ledger, contract register or Wallet totals. See [validation](VALIDATION_1.0.8.md).
+
 ## 1.0.7 — Trace linkage, Coworker evidence and offline reliability
 
 - Replace the workspace-wide Graph Health gauge with **Session Trace Linkage Coverage**: weighted resolved explicit references, excluding sessionless, unscoped, synthetic and heuristic-only references; missing headers or applicable references show N/A. Topic Flow topology diagnostics remain separate.

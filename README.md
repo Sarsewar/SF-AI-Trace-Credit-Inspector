@@ -1,6 +1,6 @@
-# AI Trace & Credit Inspector (v1.0.7)
+# AI Trace & Credit Inspector (v1.0.8)
 
-![Release](https://img.shields.io/badge/release-1.0.7-blue)
+![Release](https://img.shields.io/badge/release-1.0.8-blue)
 [![Support](https://img.shields.io/badge/support-GitHub%20Issues-orange)](https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-green)](#installation)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-teal)](#)
@@ -11,9 +11,13 @@
 
 **AI Trace & Credit Inspector** is an **independent, experimental Chrome developer extension** for authorized developers, administrators, architects and technical pilot leads to inspect **Agentforce** and **Agentforce Coworker** sessions, reconcile **Flex Credits** across **Production + Sandbox** orgs, track **Coworker Insights (`afcw_*`)** telemetry and written feedback, visualize **Consumption Analytics**, explore **Live Interactive ERDs**, audit **STDM topics/steps/guardrails**, investigate **Background / Sessionless AI Calls**, and export **recognized user-role prompts with optional best-effort masking** — either **Online** directly against your logged-in org or **Offline** via local CSV/TSV uploads.
 
-**About this release:** This is the v1.0.7 installable package, revised from the v1.0.6 rebased release. The public GitHub repository is a documentation and issue-tracking portal; this package does not publish an update to the Chrome Web Store. The MIT license applies to covered distributed materials.
+**About this release:** This is the v1.0.8 Chrome extension release candidate. The public GitHub repository is a documentation and issue-tracking portal; an installable package is not proof of Chrome Web Store publication. The MIT license applies to covered distributed materials.
 
-**What's new in v1.0.7:** [Release notes](CHANGELOG.md) · [Offline support matrix](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation report](VALIDATION_1.0.7.md). Missing trace layers show N/A instead of misleading zero linkage; Coworker pilot analytics and Wallet units are separated; offline imports report coverage and retain the previous dataset on failure. Recognized rates, normal metering totals and date-period reconciliation remain intact. Unknown generic usage and conflicting equal-ranked DLO rates are flagged unpriced.
+**What's new in v1.0.8:** Session Explorer retains Unified Timeline and Topic Flow & Playback and adds a redesigned **Session Architecture** workspace: a four-stat summary, component topology, interactive three-lane execution map, playback, searchable timed event list, step details, and integrated Token & Credit Waterfall, Prompt Architecture & Background, and Variables Payload sub-tabs. The canonical billing, live query and offline import engines remain identical to v1.0.7. No browser or host permissions were added.
+
+**Release notes:** [Changelog](CHANGELOG.md) · [Offline support](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation](VALIDATION_1.0.8.md) · [Pricing research and scope](PRICING_AUDIT_1.0.8.md).
+
+**Action-cost planning:** Open **Rates & Multipliers → Action Cost Estimator** to compare flat text-action and feature-specific 10K eligible-token scenarios. Optional session action evidence reads the loaded ledger, separating recorded/estimated quantities, observed STDM steps and prompt units. Scenario inputs never alter billing totals.
 
 
 **Intended audience:** Authorized developers and administrators performing approved technical investigation. No employee surveillance, cross-customer benchmarking, or replacement of official services.
@@ -120,6 +124,8 @@ Immediately upon connecting to an org (using metadata and core API checks before
   - Inline Digital Wallet guidance highlighting seat-based CRM/Slack search exclusions, prompt-only tag scope, and separate Data 360 query usage types.
 
 ### 🔍 Deep Session Explorer & Lazy Loading
+- **Three top-level tabs:** Unified Timeline (default), Topic Flow & Playback, and Session Architecture. Open Session Architecture for the new four-stat overview, recorded-component topology, three-lane chronological map, scrubber and timed event search. Its four sub-tabs contain Step Inspector & Event List, Token & Credit Waterfall (including the visual credit journey), Prompt Architecture & Background, and Variables Payload.
+- **Interpretation:** The execution map depicts loaded trace order, not a continuous live stream or proof of causality. Untimed records may be included in the component counts but are not in chronological playback. Step counts are not chargeable action counts. Use the canonical ledger for billing estimates; the running ticker covers exact timed request-linked rows only. Excluded gateway estimates are shown separately, and unlinked ledger rows are counted without attributing them to steps.
 - Paginated session browser filtered by **User**, **Week**, and **Search**; heavy prompts, responses, masked Trust Layer payloads, and STDM step I/O are **lazy-loaded only when you click a session**.
 - **Diffchecker-Style Masked Prompt / Response Compare:** Side-by-side Split & Unified inline diff comparing raw vs. Einstein Trust Layer masked payloads (`prompt__c` vs. `maskedPrompt__c` and `responseText__c` vs. `maskedResponseText__c`), where the org exposes both recorded values (masked generated response text is not stored for Coworker, per Salesforce documentation), with a clickable **Detected Masked Entities Table**, Only-Changes filter, Next/Prev jump navigation, Local PII Redactor preview, and `.txt` diff export.
 - **Bridged Coworker Engagement Badges:** Displays Clicks, Citations, Copies, Thumbs Up/Down, and Feedback Note counts directly in the Session Explorer header via `afcw_ResultEvent__dlm`.
@@ -189,7 +195,7 @@ Verify the following in your org before using **Online Mode** (or running export
 3. Review the **Home** tab's automatic **Permission Pre-Check** banner to verify your org & Data Space readiness.
 4. Select the intended **Org** and **Data Space**, then a **Date Range** (start with *Last 7 Days* to keep Data 360 query scans small), optionally filter by **User**, adjust **Cap**, and configure **Layers (8/8)** (*Usage & Sessions, Multipliers DLO, STDM Topics & Errors, Background Calls, Feedback & Toxicity, Digital Wallet THEC / TEUE, Gateway Metadata, Coworker Insights `afcw_*`*).
 5. Click **⚡ Fetch Metrics**. On your first live fetch in the workspace, review the contract-rate dialog, enter or confirm your USD price per 100,000 Flex Credits, check the acknowledgement, then select **Confirm rate & fetch**. Later fetches reuse the active rate. Available dashboards populate from retrieved sources; review coverage warnings for missing or partial results.
-6. Open **Session Explorer** and click any session to lazy-load its full prompts, responses, masked Trust Layer payloads, STDM steps, and token waterfall.
+6. Open **Session Explorer** and choose a session to lazy-load available prompts, responses, masked Trust Layer payloads and STDM steps. Open **Session Architecture → Token & Credit Waterfall** for the existing ledger; choose the Step Inspector & Event List sub-tab for the execution map and timed events.
 7. In System Overview, compare live account balances with filtered consumption separately. In Burn & Analytics, check the reporting timezone and refetch if you change it.
 8. Click **Query Log** to inspect executed SQL/SOQL, row counts and local cache hits. Query text may contain confidential identifiers; do not share unredacted logs.
 9. Use **Disconnect & Clear** before changing context when needed. This clears the extension workspace, not the Salesforce login. Reconnecting and switching orgs or Data Spaces start fresh workspaces.
@@ -212,15 +218,15 @@ Verify the following in your org before using **Online Mode** (or running export
 | **Home** | Quick-start onboarding, live execution pipeline strip, automatic Permission Pre-Check, safe diagnostic export, and GitHub links. |
 | **System Overview** | Live Flex Credit and Data Services Credit balance cards, separate filtered consumption and **Digital Wallet Reconciliation (Prod + Sandbox)** by Org & Consumption Type, seat adoption checks, Model Utilization & Latency, Feature Distribution, and Top 8 Token-Burning Sessions. |
 | **Flex Credits & Cost** | Six-category metering breakdown (confirmed DMO metering, gateway estimates, unknown metering, seat-based, platform-excluded and unclassified unmetered) with visual Donut chart, Feature & User/System attribution, Calculation Breakdown, TEUE Variance, Editable Rate Card, CSV & Landscape Executive PDF export. |
-| **Rates & Multipliers** | USD per Flex Credit, environment, editable fallback multipliers, matched organization records and CSV register. Changes affect local estimates only. |
+| **Rates & Multipliers** | USD per Flex Credit, environment, editable fallback multipliers, matched organization records and CSV register. A separate local Action Cost Estimator compares planning scenarios; optional session evidence distinguishes recorded and estimated quantities. Scenario inputs do not change the register or ledger. |
 | **Burn & Analytics** | Daily Token Burn, Daily/Weekly/Monthly Flex Credits, and **Consumption Analytics** (Top Sources, Usage Types, Feature, Agent, Agent Action, Skip Reasons, and **`AgentforceCoworker`** Digital Wallet Focus Filter). |
-| **Session Explorer** | Lazy-loaded conversation inspector showing User Messages, STDM Steps/Topics/Errors, bridged Coworker engagement/feedback badges, LLM Traces (raw + Trust Layer masked), Feedback (👍/👎), Toxicity badges, Token & Credit Waterfall, Context Growth, and Session Variables JSON. |
+| **Session Explorer** | Unified Timeline, Topic Flow & Playback and Session Architecture. Inspect available user/agent messages, STDM steps, LLM traces, masking, feedback, and errors. Session Architecture contains the execution map, Step Inspector & Event List, Token & Credit Waterfall, Prompt Architecture & Background, and Variables Payload. |
 | **User Utilization** | Filtered PII-masked Prompt Mining (by User, Cohort, Week), Weekly User Adoption trends, Power User Segmentation & Prompt Sophistication Matrix, and **Gateway Telemetry Breakdown (By Date & User)** with Trigger Context & Inspect modal. |
 | **Coworker Insights** | All-surface `afcw_*` telemetry (Active Users, Queries/User, Median Ask-Mode Word Length, Clicks/Citations/Copies, Feedback Rate, Top Coworker Consumers with `CreatedById` attribution, and Written Feedback Messages with one-click Session deep links) + CSV exports. |
 | **STDM & Guardrails** | Topic distribution, Action failure rates, Step Execution Errors, Guardrail steps, Session Abandonment rate, and clickable Feedback & Toxicity prompt/response inspection. |
 | **Background Calls** | Sessionless AI calls (`copilot-p13n`, `PromptTemplateBatch`, `PromptBuilderPreview`, Flows) with User, Feature & Metering filters (`Metered`, `Unmetered`, `Est.`), prompt viewer, and CSV/JSON/TXT exports. |
 | **Data Model & ERDs** | Responsive, live-annotated Interactive ERDs (*Interactions & Billing + `afcw_*`*, *AI Metadata ERD*, *Live Execution Pipeline*) with full-screen / expanded mode, auto-fit, pan, zoom, detail drawer, and copyable SQL/SOQL queries. |
-| **Diagnostics** | Raw row ingestion counts (including `afcw_*` DMOs), relational link health ring, auto-healed call counts, session abandonment rate, and Data Cloud metadata availability table. |
+| **Diagnostics** | Raw row ingestion counts (including `afcw_*` DMOs), Session Trace Linkage Coverage (explicit reference resolution), auto-healed call counts, session abandonment rate, and Data Cloud metadata availability table. |
 | **How to Use** | Accuracy & privacy notice, live Permission Pre-Check, step-by-step guide, org prerequisites, supported objects matrix, Flex Credits formula & Data 360 rate card reference, and official documentation links. |
 
 ---
@@ -349,6 +355,27 @@ Found a bug, org-specific schema difference, or have a feature request?
 
 ## 11. Release history
 
+### v1.0.8 — Interactive Session Architecture
+
+- Three top-level session tabs with deep-dive sub-tabs in Session Architecture.
+- Four-stat overview, component topology, swimlane map, playback, search and step details. Playback shows linked metered, unmetered and excluded gateway amounts separately.
+- Integrated read-only action billing evidence and local flat-versus-applicable-10K action estimator in Rates & Multipliers.
+- Existing v1.0.7 query, rate, metering, Wallet reconciliation and import engines unchanged. See [validation](VALIDATION_1.0.8.md) for candidate-specific results and outstanding issues.
+
+### v1.0.7 — Trace linkage, Coworker evidence and offline reliability
+
+- Explicit reference-based coverage, deduplicated Coworker evidence, distinct Wallet units and transactional offline imports.
+- Unknown generic usage and conflicting effective rate records remain unpriced. See [historical validation](VALIDATION_1.0.7.md).
+
+### v1.0.6 — Coworker execution and licensing (previous release)
+
+- Coworker Insights: visual seat/usage/trial pathways, permission assignment evidence, distinct observed-user adoption, direct prompt-only scenario model and Skill/search/delegation counts. Current assignments cannot establish purchased or historical entitlements.
+- Unified Timeline: recognizes recorded `use_skill`, `enterprise_search` and `delegate_to_agent` steps; opens candidate or uniquely correlated delegated sessions. Inference requires a matching target, normalized query and a bounded time window; ambiguous/missing evidence is not attributed. Explicit payload references are shown separately. No linked costs are added to the parent.
+- Data 360: show exact session/request Wallet references only with known matching org scope. Feature names and timestamps alone are insufficient. Data Services Credits charts exclude legacy Einstein Requests, storage, Flex Credits and unknown cards; amounts must be provided or calculable from recorded multiplier and usage.
+- No new host/browser permissions or automatic Data Cloud query calls for these views. Step details and candidate messages are hydrated using existing on-demand session loading. Live validation is required; absence of a trace is not proof of no consumption.
+
+[Salesforce Coworker data](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-data.html) · [Billing](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-billing-considerations.html) · [User access](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-manage-user-access.html).
+
 ### v1.0.1 — Maintenance update
 
 - Compact icon-led header, with Inspector version sourced from the installed manifest.
@@ -383,15 +410,8 @@ Agentforce, Data Cloud, Data 360, Digital Wallet, Einstein and Salesforce are tr
 - [User Agreement](TERMS.md) — authorization, permitted use, financial and privacy limitations, and user responsibility.
 - [Privacy Policy](PRIVACY.md) — data handled, cookie access, network behavior, retention and exports.
 - [Security guidance](SECURITY.md) — safe testing and private vulnerability reporting.
-- [Changelog](CHANGELOG.md) — initial public release scope.
+- [Changelog](CHANGELOG.md) — release history.
+- [v1.0.8 validation](VALIDATION_1.0.8.md) — candidate checks and release gates.
+- [Pricing research](PRICING_AUDIT_1.0.8.md) — action-unit assumptions and implementation limits.
 
 **Release readiness:** Validate the installed extension in an authorized sandbox, confirm organization-specific access and costs, and verify the applicable platform terms. The live mode uses existing session-cookie authentication; use it only where permitted. If it is not approved, use authorized offline extracts. No Salesforce or Google endorsement, legal clearance, or independent security certification is claimed.
-
-### v1.0.6 — Coworker execution and licensing (previous release)
-
-- Coworker Insights: visual seat/usage/trial pathways, permission assignment evidence, distinct observed-user adoption, direct prompt-only scenario model and Skill/search/delegation counts. Current assignments cannot establish purchased or historical entitlements.
-- Unified Timeline: recognizes recorded `use_skill`, `enterprise_search` and `delegate_to_agent` steps; opens candidate or uniquely correlated delegated sessions. Inference requires a matching target, normalized query and a bounded time window; ambiguous/missing evidence is not attributed. Explicit payload references are shown separately. No linked costs are added to the parent.
-- Data 360: show exact session/request Wallet references only with known matching org scope. Feature names and timestamps alone are insufficient. Data Services Credits charts exclude legacy Einstein Requests, storage, Flex Credits and unknown cards; amounts must be provided or calculable from recorded multiplier and usage.
-- No new host/browser permissions or automatic Data Cloud query calls for these views. Step details and candidate messages are hydrated using existing on-demand session loading. Live validation is required; absence of a trace is not proof of no consumption.
-
-[Salesforce Coworker data](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-data.html) · [Billing](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-billing-considerations.html) · [User access](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-manage-user-access.html).

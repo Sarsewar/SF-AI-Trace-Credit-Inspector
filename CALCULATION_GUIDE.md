@@ -1,6 +1,6 @@
-# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.7)
+# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.8)
 
-This guide describes the **local implementation in the v1.0.7 release**, based on the rebased v1.0.6 package. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
+This guide describes the **local implementation in the v1.0.8 candidate**, which retains the v1.0.7 core billing engine byte-for-byte. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
 
 ## 1. Start with the correct number
 
@@ -168,10 +168,18 @@ Coverage % = 100 × (resolved gateway + resolved messages)
 
 Missing session headers or zero eligible references produce **N/A**; an available layer is not averaged with an absent layer. Background/sessionless, records without a session anchor, usage-only synthetic gateway rows, and heuristic-only associations do not inflate the denominator. Conflicting references are unresolved; an explicit reference to an unloaded session remains a gap. Example: 2/4 gateway references and 1/2 message references yield 3/6 = 50%. A high score is not proof of complete retrieval. Consult source counts, coverage warnings, query caps, and scope. Topic Flow Graph diagnostics remain a distinct topology metric.
 
-## 8. Data quality changes and verification
+## 8. Session Architecture in v1.0.8
+
+Open **Session Explorer → Session Architecture → Token & Credit Waterfall** to inspect the existing canonical session ledger and Visual Credit Journey. The four-stat overview shows session-level values from the existing data model. The visual map's step count describes observed telemetry, not billable action quantities. Session duration in this view is the span between the earliest and latest loaded timestamped events. Untimed records are not replayed.
+
+The map's credit badges, sparklines and running ticker describe exact timed request-linked events, not all session ledger rows. Standalone action or usage rows may lack a unique request link. Excluded gateway estimates are shown separately and omitted from both metered and unmetered playback subtotals. Unpriced evidence is labelled; the canonical Waterfall remains the source for session ledger totals. The ticker reports the number of rows without a unique timed request link.
+
+Open **Rates & Multipliers → Action Cost Estimator** to compare manual flat and applicable 10K text-action scenarios. The existing calculator uses monthly executions plus rounded-up additional retries; flat units equal executions including retries, while the alternative scenario uses max(1, ceil(eligible tokens per execution / 10,000)) units per execution. Multiply by the assumed FC/unit and USD/FC. For one execution with 20,001 eligible tokens, no retries and an illustrative 20 FC/unit, flat = 20 FC and alternative = 60 FC. This is not a universal rule or invoice calculation. Use the optional session action evidence to inspect recorded and estimated quantities; observed steps are not billing units. No estimator input changes the canonical recorded-quantity, assumed-single-action or 2K prompt rules. See [Pricing research](PRICING_AUDIT_1.0.8.md).
+
+## 9. Data quality changes and verification
 
 Known metering tiers, quantity precedence, contracted price, environment-specific assumptions and historical rates remain supported. Unsupported generic usage is unpriced; conflicting equally ranked effective DLO rates are not resolved by row order. Explicit zero and signed Wallet adjustments are preserved; repeated identical event IDs are deduplicated and conflicting IDs are excluded. Derived amounts from incomplete legacy Wallet exports are estimates, not invoice values. Different Wallet units are never summed as Flex Credits.
 
 The v1.0.7 fixture checks preserve 2,548 metered estimated FC and 586 seat-equivalent FC in the store fixture, plus 2,474 and 586 respectively in the demo fixture. The migrated regression suite and additional targeted tests pass; see [validation](VALIDATION_1.0.7.md) for test scope and remaining live verification. See [offline support](OFFLINE_SUPPORT.md) for the grouped THEC extract and offline limitations.
 
-See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.
+For the current candidate, see [v1.0.8 verification](VALIDATION_1.0.8.md). See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.

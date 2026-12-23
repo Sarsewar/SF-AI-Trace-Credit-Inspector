@@ -1,6 +1,8 @@
 # Agentforce Coworker: execution, licensing and pilot guide
 
-**For v1.0.7.** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
+**For v1.0.8 (retaining v1.0.7 Coworker logic).** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
+
+In v1.0.8, open a loaded session in Session Explorer, then **Session Architecture** for the component topology, chronological map, Step Inspector & Event List, and nested Token & Credit Waterfall / Prompt Architecture & Background / Variables Payload views. Unified Timeline and Topic Flow & Playback remain separate. No new entitlement or child-cost attribution rules are introduced. A tool step is not a billed action. Use the canonical ledger for cost context. The playback subtotal is exact request-linked only, with excluded gateway amounts separate. The Rates & Multipliers action-cost estimator is an independent manual text-action scenario; it does not change Coworker prompt metering, entitlement or delegated-session accounting.
 
 ## 1. Follow a request
 
@@ -93,9 +95,9 @@ When Wallet rows carry a matching session/request reference and reporting org, t
 
 No automatic contract/seat pricing or trial detection, no dedicated CLT/HXL or Quick Pages diagnostics. The actual browser and live Salesforce candidate remain to be tested. Telemetry can be partial or delayed. The tool does not invoke AI models or change permissions, licenses, source records or Wallet entitlements.
 
-[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Validation](VALIDATION_1.0.7.md)
+[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Current candidate validation](VALIDATION_1.0.8.md) · [Historical v1.0.7 validation](VALIDATION_1.0.7.md)
 
-## 5. v1.0.7 pilot review and offline support
+## 5. Pilot review and offline support (retained from v1.0.7)
 
 The execution scorecard counts distinct identifiable observed users across Coworker query and usage sources. Observed queries/results are deduplicated by available identifiers and conflicting query-to-session links are not assumed. Skill opportunities are exact repeated normalized query-text groups, not semantic topic clustering or automatically generated Skills. Text is hidden by default; review any optional masked preview before sharing. Only recorded durations are used. The direct-usage scenario operates on supported classified usage rows; it does not certify fees.
 

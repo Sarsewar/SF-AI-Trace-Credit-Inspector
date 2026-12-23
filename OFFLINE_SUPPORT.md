@@ -1,4 +1,4 @@
-# Online and offline support — v1.0.7
+# Online and offline support — v1.0.8
 
 The extension runs the same local analytics engine in both modes. Offline does not require a Salesforce login, API access, an internet connection, a developer backend or an AI model. **Offline can analyze only what you have already loaded.** An empty or missing extract is not evidence of zero usage.
 
@@ -6,6 +6,8 @@ The extension runs the same local analytics engine in both modes. Offline does n
 |---|---|---|
 | Usage estimates, six-way metering split, rate register, cost, daily/weekly/monthly burn and audit | Fetch permitted data | Same calculations with corresponding CSV/TSV; set the correct environment, reporting timezone and contract rate |
 | Session explorer, user/agent attribution, prompt and response extraction, background calls, topic flow, STDM trace charts | Fetch permitted headers/steps/payloads; lazy-load details | Analyze only supplied session, user, message, step, gateway and generation extracts; no missing-payload hydration |
+| Interactive Session Architecture (component map, timed playback, step list, waterfall, prompt architecture and variables sub-tabs) | Loaded trace plus authorized refresh | Same local view using loaded data; no refresh or missing-payload retrieval; no timestamped events when unavailable |
+| Action Cost Estimator (manual planning assumptions) and session action billing evidence | Fully local; uses manually entered assumptions and loaded session evidence; no added queries | Available without a network or imported data; optional evidence requires the relevant imported ledger/trace |
 | Coworker query, result, interaction, feedback and execution scorecard | Optional telemetry layer | SQL Pack 3–5 plus relevant Usage and STDM extracts |
 | Skill review, repeated-query opportunities and direct-usage cost scenario | With sufficient telemetry | Same local analysis; repeated exact normalized text, not AI topic clustering; no seat assignment claims |
 | Delegation evidence | Explicit references or conservative inferred matches among loaded sessions | Same with sufficient loaded sessions and payloads; cannot fetch child sessions |
@@ -18,6 +20,8 @@ The extension runs the same local analytics engine in both modes. Offline does n
 | Data Space discovery, org discovery, API queries, refresh, pull from open sandbox tabs | Authorized connected mode | **Not supported** |
 | Automatic historical license/trial detection, definitive leakage flags, Einstein Requests pricing, exact child-cost attribution without reference evidence | **Not supported** | **Not supported** |
 
+The redesigned Architecture view is a loaded snapshot. Untimed events are excluded from playback; exact request-linked rows do not necessarily cover every ledger row. Excluded gateway amounts remain separate from both playback subtotals; not every ledger row has a unique timed request link. Use the canonical ledger for session estimates. See [v1.0.8 validation](VALIDATION_1.0.8.md).
+
 ## Quick start
 
 1. Open the extension menu → **Offline CSV Mode** and accept the workspace terms.
@@ -25,7 +29,7 @@ The extension runs the same local analytics engine in both modes. Offline does n
 3. Use one consistent org/workspace and date range for telemetry. Keep the approved cross-org Wallet reporting scope explicit and use the same UTC half-open date bounds for TEUE and grouped THEC. Edit the SQL 6 placeholders before executing. Do not cap or truncate the grouped THEC results.
 4. Select all related CSV/TSV extracts together from **Upload CSV / TSV**. A successful batch replaces the prior dataset; prior names, assignments and manually entered sandbox usage do not carry over. Unsupported or empty extracts are reported. If no recognized rows load or processing fails, the prior data is retained.
 5. Set Rates & Multipliers (contract USD/FC, environment and reporting timezone). Use the same time zone as official reporting before comparing daily buckets.
-6. Check Diagnostics → Session Trace Linkage Coverage and per-file recognition counts; inspect coverage warnings and missing layers. Export only authorized results.
+6. Check Diagnostics → Session Trace Linkage Coverage and per-file recognition counts; inspect coverage warnings and missing layers. Open a loaded session → Session Architecture → Step Inspector & Event List or Token & Credit Waterfall to investigate. Export only authorized results.
 
 The extension cannot establish that a CSV covers the complete reporting period, Data Space, or entitlement scope. A recognized file or valid row does not certify validity of all fields. THEC and TEUE are independent sources; do not add them. Processed hourly groups are preferred only when they pass validation/observed coverage checks. Do not upload overlapping extracts with inconsistent identifiers or date ranges.
 
