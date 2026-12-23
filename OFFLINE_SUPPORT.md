@@ -1,4 +1,4 @@
-# Online and offline support — v1.0.8
+# Online and offline support — v1.0.9
 
 The extension runs the same local analytics engine in both modes. Offline does not require a Salesforce login, API access, an internet connection, a developer backend or an AI model. **Offline can analyze only what you have already loaded.** An empty or missing extract is not evidence of zero usage.
 
@@ -36,3 +36,7 @@ The extension cannot establish that a CSV covers the complete reporting period, 
 **When an online session expires:** already-loaded records can still be analyzed and exported locally; fetching and live checks require reconnecting. Use a separate offline workspace for new imports. The extension keeps analytical data in browser-tab memory; closing/reloading the tab clears it. Save authorized exports if needed.
 
 See [Calculation Guide](CALCULATION_GUIDE.md), [Coworker Guide](COWORKER_GUIDE.md), [Privacy](PRIVACY.md) and [Terms](TERMS.md).
+
+## Coworker Intelligence (v1.0.9)
+
+Import matching STDM session headers, interactions, participants and step records, including structured InputValueText and OutputValueText, plus existing usage/user information when available. The redesigned Skills, CRM actions and Agent delegation dashboards, date-range trends and CSV reports work offline. **Refresh local** rebuilds the insights from loaded memory without an API query. **Get all skill insights**, **Get all action insights**, **Fetch missing payloads** and the optional AiSkill/permission catalogue lookup require a valid connected live session; they do not operate offline. The catalogue is not required for skill usage reporting. In online mode, targeted scans reuse complete lazy-loaded sessions and completed scans within the current workspace; they do not guarantee full coverage or zero query charges. The refreshed Studio navigation, density, themes, tool badges and Timeline/Architecture jumps work on available loaded data. Current access assignment evidence is available only when loaded by the existing authorized online lookup. Missing or unsupported payloads and incomplete coverage remain unknown. No file attachments are retrieved and no CRM actions are executed. See [Coworker guide](COWORKER_GUIDE.md).

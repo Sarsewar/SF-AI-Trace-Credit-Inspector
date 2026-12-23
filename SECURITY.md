@@ -1,4 +1,4 @@
-# Security guidance - v1.0.0
+# Security guidance — applies through v1.0.9
 
 Use a dedicated Salesforce test org and non-sensitive data for validation. The extension inherits the permissions of the logged-in user. Use least-privilege Salesforce roles; the broker restricts operations but does not replace Salesforce authorization. Never share screenshots or logs containing session credentials, sensitive query text, prompts or employee data. Do not attach the extension bundle or unredacted diagnostics to public issues.
 

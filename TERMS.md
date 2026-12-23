@@ -1,6 +1,6 @@
 # AI Trace & Credit Inspector — User Agreement and Responsible Use
 
-**Release:** 1.0.0 (initial release candidate)  
+**Release scope:** versions 1.0.0–1.0.9  
 **Agreement revision:** 2026-12-14  
 **Maintainer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 

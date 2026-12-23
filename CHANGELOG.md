@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.9 — Coworker Intelligence & refreshed Studio UI
+
+- Refreshed the Studio interface, popup, page launcher and extension icons, retaining existing features. Added active-view breadcrumb, collapsed-rail tooltips, Comfy/Compact density and Alt+B rail toggle; retained all six themes. Preferences are in-memory.
+- Coworker Insights opens on Skills and includes CRM actions, Agent delegation, Adoption & access, Usage & feedback, Execution explorer and Tools & exports. Added clickable rankings, filtered user-by-target matrices, scrolling UTC daily/weekly trends, bounded execution explorer and separate summary/execution CSV reports.
+- Recognizes structured skill envelopes such as `actionName: use_skill` and `actionInput.developer_name`, including camelCase variants. CRM create/update and delegation evidence uses conservative structured-tool classification, record/object references and explicit trace outcomes. Reported success does not certify a committed CRM write.
+- **Get all skill insights** and **Get all action insights** perform optional targeted, bounded, schema-aware STDM scans across remaining loaded session headers. Complete lazy-loaded sessions and completed scans are reused and merged by session/step identity; incomplete batches can be retried. Skill-only scan omits output payloads. Fetch missing payloads targets known step IDs; Refresh local rebuilds from memory without a query. Data 360 queries may consume credits.
+- Optional authorized visible AiSkill and permission-set label lookup; no assignments or record writes.
+- Unified Timeline defaults to user/agent conversation; STDM and LLM filters remain available. Tool-role badges and exact bidirectional Timeline/Architecture event links include reasoning-step visibility. Excluded gateway estimates remain separate from playback subtotals.
+- Collapsed setup and execution/consumption guides, improved Learn Mode navigation, aligned collapse/expand controls, initial empty-state rendering and coverage notices.
+- Preserved canonical billing behavior, Wallet reconciliation, offline analysis and browser permissions. No new third-party service or storage. See [validation](VALIDATION_1.0.9.md) for the five focused regression suites and outstanding live org checks.
+
 ## 1.0.8 — Consolidated 3-Tab Session Inspector & Redesigned Session Architecture
 
 - **Consolidated 3-Tab Session Inspector:** Streamlined Session Inspector from 6 tabs down to 3 (`📜 Unified Timeline`, `🕸️ Topic Flow & Playback`, and `🏗️ Session Architecture`) by integrating **Token & Credit Waterfall**, **Prompt Architecture & Related Background Calls**, and **Variables Payload** as deep-dive sub-tabs directly inside `Session Architecture`.

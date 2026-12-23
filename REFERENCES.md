@@ -22,6 +22,14 @@
 | [Monitor Agentforce Coworker metrics](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-a-monitor-home.html) | Official overview of adoption, responses and credit monitoring. |
 | [Agentforce Coworker Insights](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-a-insights-home.html) | Native dashboard already covers active users, queries, engagement, credit usage and feedback. The extension complements these capabilities. |
 
+Additional links for v1.0.9 workflows (see [Coworker guide](COWORKER_GUIDE.md); verify current org/API applicability):
+- [Manage Coworker user access](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-manage-user-access.html)
+- [View and enable Coworker Insights](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-insights-view.html)
+- [Navigate the Coworker experience](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-navigate-the-experience.html)
+- [Allow Coworker to update records](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-allow-coworker-update-records.html)
+- [Attach files](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-attach-file.html) and [limits and guidelines](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-limits-and-guidelines.html)
+- [AiSkill object reference](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aiskill.html) and [Give Users Access to Skills](https://help.salesforce.com/s/articleView?id=ai.skill_builder_give_users_access.htm&type=5)
+
 ## Salesforce: query APIs and trace schemas
 
 | Reference | Why it matters |

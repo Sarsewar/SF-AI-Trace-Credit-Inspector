@@ -1,6 +1,6 @@
-# AI Trace & Credit Inspector (v1.0.8)
+# AI Trace & Credit Inspector (v1.0.9)
 
-![Release](https://img.shields.io/badge/release-1.0.8-blue)
+![Release](https://img.shields.io/badge/release-1.0.9-blue)
 [![Support](https://img.shields.io/badge/support-GitHub%20Issues-orange)](https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-green)](#installation)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-teal)](#)
@@ -11,11 +11,13 @@
 
 **AI Trace & Credit Inspector** is an **independent, experimental Chrome developer extension** for authorized developers, administrators, architects and technical pilot leads to inspect **Agentforce** and **Agentforce Coworker** sessions, reconcile **Flex Credits** across **Production + Sandbox** orgs, track **Coworker Insights (`afcw_*`)** telemetry and written feedback, visualize **Consumption Analytics**, explore **Live Interactive ERDs**, audit **STDM topics/steps/guardrails**, investigate **Background / Sessionless AI Calls**, and export **recognized user-role prompts with optional best-effort masking** — either **Online** directly against your logged-in org or **Offline** via local CSV/TSV uploads.
 
-**About this release:** This is the v1.0.8 Chrome extension release candidate. The public GitHub repository is a documentation and issue-tracking portal; an installable package is not proof of Chrome Web Store publication. The MIT license applies to covered distributed materials.
+**About this release:** This documentation describes the final merged v1.0.9 build prepared for submission. Check the Chrome Web Store listing for the currently published version. The public GitHub repository is a documentation and issue-tracking portal; an installable package is not proof of Chrome Web Store publication. The MIT license applies to covered distributed materials.
+
+**What's new in v1.0.9:** A refreshed Studio UI, popup, launcher and icons; a view breadcrumb, compact/comfortable density, six themes and Alt+B navigation-rail shortcut. Coworker Insights opens directly on Skills, with dedicated CRM actions, Agent delegation, Adoption & access, Usage & feedback, Execution explorer and Tools & exports tabs. Explore skill/user rankings, UTC daily/weekly trends, matrices, structured action outcomes and filtered CSV reports. Optional **Get all skill insights** and **Get all action insights** search remaining loaded Coworker session headers without opening every session; complete lazy-loaded traces and prior scans are reused. Refresh local rebuilds the dashboards without an API query. The Unified Timeline shows tool/skill/topic/call identifiers where available, defaults to user messages and agent responses, and supports exact bidirectional jumps with Session Architecture, including hidden reasoning steps. Guides and execution/consumption evidence start collapsed. These trace observations are not a CRM write audit or billing ledger. Existing billing rules and browser permissions are preserved. See [Coworker guide](COWORKER_GUIDE.md) and [v1.0.9 validation](VALIDATION_1.0.9.md).
 
 **What's new in v1.0.8:** Session Explorer retains Unified Timeline and Topic Flow & Playback and adds a redesigned **Session Architecture** workspace: a four-stat summary, component topology, interactive three-lane execution map, playback, searchable timed event list, step details, and integrated Token & Credit Waterfall, Prompt Architecture & Background, and Variables Payload sub-tabs. The canonical billing, live query and offline import engines remain identical to v1.0.7. No browser or host permissions were added.
 
-**Release notes:** [Changelog](CHANGELOG.md) · [Offline support](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation](VALIDATION_1.0.8.md) · [Pricing research and scope](PRICING_AUDIT_1.0.8.md).
+**Release notes:** [Changelog](CHANGELOG.md) · [Offline support](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation](VALIDATION_1.0.9.md) · [Pricing research and scope](PRICING_AUDIT_1.0.8.md).
 
 **Action-cost planning:** Open **Rates & Multipliers → Action Cost Estimator** to compare flat text-action and feature-specific 10K eligible-token scenarios. Optional session action evidence reads the loaded ledger, separating recorded/estimated quantities, observed STDM steps and prompt units. Scenario inputs never alter billing totals.
 
@@ -110,7 +112,9 @@ Immediately upon connecting to an org (using metadata and core API checks before
 - **⚡ Pull Open Sandbox Tab(s) & ➕ Add Sandbox Usage:** Pull live metered consumption from other open Sandbox tabs in Chrome or manually add Sandbox Org ID / Name / Units directly on **System Overview**.
 - **Six-category financial clarity:** Separates DMO metered estimates, gateway estimates, unverified assumed metered, seat-based unmetered, platform-excluded and unclassified unmetered volume with a live visual Donut chart and editable Rate Card / Multipliers registry.
 
-### ⭐ Agentforce Coworker Insights (`afcw_*` Telemetry)
+### ⭐ Agentforce Coworker Insights
+- **Skill Intelligence, CRM actions and agent delegation:** Structured action evidence, most-used skills, user-by-target matrices, adoption trends, outcome and object/record reference filters, and summary/execution exports. Use the targeted bulk scan buttons in connected mode or import full STDM step payloads offline. See the [Coworker guide](COWORKER_GUIDE.md).
+- **Usage & feedback** retains the existing `afcw_*` telemetry:
 - Queries `afcw_QueryEvent__dlm`, `afcw_ResultEvent__dlm`, and `afcw_ResultInteractionEvent__dlm` (Online optional layer or Offline Data Cloud SQL 3–5):
   - **Headline Adoption & Usage:** Distinct **Active Users** across all surfaces, **Total Queries**, **Avg Queries / Active User**, and **Median Query Length** (Ask-Mode `Surface_q = Conversational` word-count formula).
   - **Surface & Engagement Analytics:** Breakdown by `Surface_q`, `queryOrigin`, `experience`, `applicationName`, `clientSource`, plus answer engagement (**Clicks, Citations, Copies**) and **Positive Feedback Rate (%)**.
@@ -222,7 +226,7 @@ Verify the following in your org before using **Online Mode** (or running export
 | **Burn & Analytics** | Daily Token Burn, Daily/Weekly/Monthly Flex Credits, and **Consumption Analytics** (Top Sources, Usage Types, Feature, Agent, Agent Action, Skip Reasons, and **`AgentforceCoworker`** Digital Wallet Focus Filter). |
 | **Session Explorer** | Unified Timeline, Topic Flow & Playback and Session Architecture. Inspect available user/agent messages, STDM steps, LLM traces, masking, feedback, and errors. Session Architecture contains the execution map, Step Inspector & Event List, Token & Credit Waterfall, Prompt Architecture & Background, and Variables Payload. |
 | **User Utilization** | Filtered PII-masked Prompt Mining (by User, Cohort, Week), Weekly User Adoption trends, Power User Segmentation & Prompt Sophistication Matrix, and **Gateway Telemetry Breakdown (By Date & User)** with Trigger Context & Inspect modal. |
-| **Coworker Insights** | All-surface `afcw_*` telemetry (Active Users, Queries/User, Median Ask-Mode Word Length, Clicks/Citations/Copies, Feedback Rate, Top Coworker Consumers with `CreatedById` attribution, and Written Feedback Messages with one-click Session deep links) + CSV exports. |
+| **Coworker Insights** | Skills, CRM actions, Agent delegation, Adoption & access, Usage & feedback, Execution explorer and Tools & exports. Targeted optional skill/action scans, weekly/daily trends, user-by-target matrices and filtered reports; retains all-surface `afcw_*` metrics, engagement and feedback with session links. |
 | **STDM & Guardrails** | Topic distribution, Action failure rates, Step Execution Errors, Guardrail steps, Session Abandonment rate, and clickable Feedback & Toxicity prompt/response inspection. |
 | **Background Calls** | Sessionless AI calls (`copilot-p13n`, `PromptTemplateBatch`, `PromptBuilderPreview`, Flows) with User, Feature & Metering filters (`Metered`, `Unmetered`, `Est.`), prompt viewer, and CSV/JSON/TXT exports. |
 | **Data Model & ERDs** | Responsive, live-annotated Interactive ERDs (*Interactions & Billing + `afcw_*`*, *AI Metadata ERD*, *Live Execution Pipeline*) with full-screen / expanded mode, auto-fit, pan, zoom, detail drawer, and copyable SQL/SOQL queries. |
@@ -355,6 +359,11 @@ Found a bug, org-specific schema difference, or have a feature request?
 
 ## 11. Release history
 
+### v1.0.9 — Coworker Intelligence and Studio refresh
+
+- Redesigned UI and icons, improved navigation and density controls; enhanced Skills, CRM action and delegation analytics with selective live evidence retrieval and local cache reuse.
+- Exact Timeline/Architecture event navigation, tool identifiers, collapsed guides and improved Learn Mode. Billing formulas and permission scope preserved; see [validation](VALIDATION_1.0.9.md) for tested scenarios and remaining acceptance checks.
+
 ### v1.0.8 — Interactive Session Architecture
 
 - Three top-level session tabs with deep-dive sub-tabs in Session Architecture.
@@ -411,7 +420,8 @@ Agentforce, Data Cloud, Data 360, Digital Wallet, Einstein and Salesforce are tr
 - [Privacy Policy](PRIVACY.md) — data handled, cookie access, network behavior, retention and exports.
 - [Security guidance](SECURITY.md) — safe testing and private vulnerability reporting.
 - [Changelog](CHANGELOG.md) — release history.
-- [v1.0.8 validation](VALIDATION_1.0.8.md) — candidate checks and release gates.
+- [v1.0.9 validation](VALIDATION_1.0.9.md) — final merged-build checks and remaining live acceptance.
+- [v1.0.8 validation](VALIDATION_1.0.8.md) — historical candidate checks.
 - [Pricing research](PRICING_AUDIT_1.0.8.md) — action-unit assumptions and implementation limits.
 
 **Release readiness:** Validate the installed extension in an authorized sandbox, confirm organization-specific access and costs, and verify the applicable platform terms. The live mode uses existing session-cookie authentication; use it only where permitted. If it is not approved, use authorized offline extracts. No Salesforce or Google endorsement, legal clearance, or independent security certification is claimed.

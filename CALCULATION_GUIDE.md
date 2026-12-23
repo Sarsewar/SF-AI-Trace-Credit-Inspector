@@ -1,6 +1,6 @@
-# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.8)
+# How AI Trace & Credit Inspector calculates and reconciles usage (v1.0.9)
 
-This guide describes the **local implementation in the v1.0.8 candidate**, which retains the v1.0.7 core billing engine byte-for-byte. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
+This guide describes the **local implementation in the final merged v1.0.9**, which preserves the existing v1.0.7 billing formulas and classification rules; surrounding UI, telemetry ingestion and query integration have evolved. It is an educational explanation, not Salesforce billing documentation, a purchase recommendation, a license optimizer, or a guarantee of charges. Use only approved data and compare material results to the official Digital Wallet, current contract and invoices.
 
 ## 1. Start with the correct number
 
@@ -182,4 +182,6 @@ Known metering tiers, quantity precedence, contracted price, environment-specifi
 
 The v1.0.7 fixture checks preserve 2,548 metered estimated FC and 586 seat-equivalent FC in the store fixture, plus 2,474 and 586 respectively in the demo fixture. The migrated regression suite and additional targeted tests pass; see [validation](VALIDATION_1.0.7.md) for test scope and remaining live verification. See [offline support](OFFLINE_SUPPORT.md) for the grouped THEC extract and offline limitations.
 
-For the current candidate, see [v1.0.8 verification](VALIDATION_1.0.8.md). See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.
+Coworker Intelligence scans, local evidence caches, tool identifiers and skill/CRM/delegation dashboards are observability features. Observed invocations, candidate record actions, output record IDs and trace-reported outcomes are not billing units, confirmed CRM transactions or additive child-session costs. The final merged regression suites compared unchanged canonical financial state under identical synthetic inputs. For the current build, see [v1.0.9 verification](VALIDATION_1.0.9.md). See [README](README.md), [References](REFERENCES.md), [Privacy](PRIVACY.md), [Terms](TERMS.md). Use current official billing documentation for contract and pricing decisions.
+
+Coworker Intelligence counts observed trace steps and structured record references independently; these are neither billed action units nor confirmed record writes. No credit classification or rate formula is changed.

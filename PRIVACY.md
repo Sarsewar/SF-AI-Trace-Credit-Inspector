@@ -1,6 +1,6 @@
 # Privacy Policy - AI Trace & Credit Inspector
 
-**Applies to:** v1.0.0–v1.0.8 | **Last updated:** December 23, 2026  
+**Applies to:** v1.0.0–v1.0.9 | **Last updated:** December 23, 2026  
 **Developer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 
 ## Processing and transmission
@@ -44,3 +44,9 @@ You must obtain explicit organization authorization and an appropriate lawful ba
 AI Trace & Credit Inspector's use of information received through Chrome APIs is intended to adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements: the implementation uses data for its disclosed local Salesforce analytics and reporting purpose, not for advertising, resale, or lending. Before public submission, the publisher must confirm compliance and publish the affirmative Limited Use certification consistent with the final distribution and actual practices. User acknowledgements do not waive the developer's independent obligations.
 
 The first live fetch in each workspace requires rate review. The confirmed rate and acknowledgement are held in memory for subsequent fetches; edits update the active local rate. A new workspace clears them. The application does not persist or transmit that rate to the developer or modify the Salesforce contract.
+
+Coworker Intelligence analyzes loaded step inputs and outputs locally. The optional, user-confirmed skill-only and action-only scans query remaining loaded Coworker session headers within the loaded metrics scope. The action scan can read structured step inputs and outputs, including record identifiers; the skill-only scan omits outputs. Fetch missing payloads targets known step IDs. Complete session evidence and scan results are held in workspace memory and reused; Refresh local does not query the org. All supplemental requests are authenticated read-only queries to the authorized Salesforce org; no new browser permissions or third-party transfers are introduced. Its user-initiated evidence CSV may include user names, user IDs, session IDs, skill names, agent names and structured record references, but excludes raw prompt text and record field values. Treat it as sensitive organizational data. Attachment contents are not retrieved.
+
+The optional Skill catalogue and permission label lookup reads only visible authorized org skill metadata (ID, name, available developer name and owner ID) and actual permission set names/labels. Results remain in memory, scoped to the loaded workspace; no assignments, definitions or CRM records are changed.
+
+The redesigned v1.0.9 UI, launcher, icons and density/theme controls do not introduce persistent extension preferences, tracking or data collection by the developer. A session-cookie detection indicator is not confirmation of API authorization.

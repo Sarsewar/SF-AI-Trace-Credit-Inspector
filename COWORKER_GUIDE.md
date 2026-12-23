@@ -1,8 +1,60 @@
 # Agentforce Coworker: execution, licensing and pilot guide
 
-**For v1.0.8 (retaining v1.0.7 Coworker logic).** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
+**For v1.0.9 (preserving the existing canonical billing rules).** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
 
-In v1.0.8, open a loaded session in Session Explorer, then **Session Architecture** for the component topology, chronological map, Step Inspector & Event List, and nested Token & Credit Waterfall / Prompt Architecture & Background / Variables Payload views. Unified Timeline and Topic Flow & Playback remain separate. No new entitlement or child-cost attribution rules are introduced. A tool step is not a billed action. Use the canonical ledger for cost context. The playback subtotal is exact request-linked only, with excluded gateway amounts separate. The Rates & Multipliers action-cost estimator is an independent manual text-action scenario; it does not change Coworker prompt metering, entitlement or delegated-session accounting.
+## Enable native Coworker Insights
+
+1. Provision and activate Data 360 and enable Coworker. Assign appropriate user access using [Manage users](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-manage-user-access.html).
+2. Verify Einstein Audit and Feedback collection in Setup → Einstein Audit, Analytics, and Monitoring Setup. Follow [Salesforce audit setup](https://help.salesforce.com/s/articleView?id=ai.generative_ai_feedback_enable.htm&type=5).
+3. As a System Admin with the Coworker Admin permission set, open Setup → Agentforce Coworker → Insights. Ordinarily Insights is installed when Coworker is enabled. If unavailable, select Turn on Insights; retry after a few minutes if installation fails. Use day/week/month, date and surface filters. [Official Insights instructions](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-insights-view.html).
+4. For custom skill and tool analyses, include authorized STDM session, interaction, step and participant extracts. See [Monitor metrics](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-a-monitor-home.html), [Data model](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-data.html), and [Usage queries](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-query-usage-data.html).
+
+## Coworker Insights — redesigned workspace
+
+Open **Coworker Insights → Skills** (the default tab). The page now starts with **Coworker Skill Intelligence**, not the pilot tools or documentation. Separate tabs provide CRM actions, Agent delegation, Adoption & access, Usage & feedback, Execution explorer, and Tools & exports. The Setup & guide shortcut opens the collapsed setup documentation; license/credit guidance lives there rather than in the analytics workspace. The optional seat-versus-usage simulator, legacy technical request/action scorecard, repeated-query review, and prompt exports remain under Tools & exports.
+
+### Skills analytics
+- KPI cards: skills used, invocations, identified skill users, repeat users (more than one invocation), recorded errors/failures, unidentified skill invocations.
+- Most used skills and top skill users are scrollable; click a ranking to apply the corresponding filter. The matrix displays up to 50 users and 30 skill identities at once, with filters and CSV reports for the full result.
+- Date range is inclusive UTC; unset dates use loaded observations. Daily/weekly trend charts show invocations and distinct identified users per period, with horizontal scrolling across the full filtered range and zero-observation buckets (extremely wide ranges use observed periods only). Weeks begin Monday UTC. Zero is not proof of no activity.
+- Dashboard filters include dates, user, target, action type where applicable, and period. The execution explorer has additional independent search and outcome filters, sticky headers, a bounded scrollbar and pagination. Summary CSV follows dashboard filters (target/user counts, errors, outcomes and period counts); executions CSV also includes explorer search and outcome filters. Both include only the selected tab's rows and may contain organizational identifiers; review before sharing.
+- Real-world skill payload support: when a structured input contains `{"actionName":"use_skill","actionInput":{"developer_name":"account_team_updates"}}`, the dashboard identifies `account_team_updates` even when the outer STDM step name is generic. The same parser recognizes explicit delegation and candidate create/update action names in the structured envelope. No matches are inferred from prompt prose. Session-level skill evidence also recognizes this shape.
+
+**Online workflow and query economy**
+
+1. Load the permitted metrics range and STDM session headers. Start with a narrow range and necessary layers. Skills and CRM insights immediately incorporate existing loaded steps and complete lazy-loaded sessions.
+2. On Skills, choose **Get all skill insights** to search remaining loaded Coworker headers for skill action evidence, without opening sessions. The skill-only query selects action metadata and input, not output. It recognizes snake_case and camelCase action-name variants.
+3. On CRM actions, Agent delegation or Execution explorer, choose **Get all action insights** to find STDM action/tool/function steps, including structured input and available output for record references, delegation and skills. An action scan also covers skills; a previous skill-only scan does not establish complete action coverage.
+4. **Fetch missing payloads** is a narrower lookup for at most 500 eligible known step IDs per invocation (chunks of up to 200); it uses available schema fields and a SQL row limit of 500. **Refresh local** recomputes from the current workspace data without issuing a Data 360 query.
+5. Review the coverage note. Bulk scans are scoped to loaded session headers and the loaded metrics time range (untimed steps may also be included), not the entire org; dashboard date/user/target filters are local. Initial batches contain up to 500 session headers for skills or 250 for actions, with a 10,001-row query cap. Capped batches may retry at smaller size. Complete scans and full session loads are reused; incomplete/failed batches remain eligible for retry. Repeated observations are merged by session and step identity rather than counted twice. Workspace changes invalidate the relevant cache. Queries are explicit, read-only, and may consume Data Services Credits; narrower retrieval does not guarantee a specific bill or savings.
+
+**Offline workflow:** import consistent session, interaction, participant and full STDM step CSV/TSV extracts including structured input/output and identifiers. Select the relevant dashboard; Refresh local and the filters/reports work without API access. If CRM actions are blank, inspect Execution explorer for unclassified tools and missing evidence. No records are created or updated by the extension. Missing, unsupported or capped telemetry remains unknown.
+
+### Skill metadata and permissions (optional, online)
+Salesforce's [AiSkill object reference](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-aiskill.html) documents the read-only skill object from API 67.0. Expand Skill catalogue & permission-set evidence and choose Load visible skills & permission labels. The lookup is authorized, capped at 2,000 visible skills; it attempts ID, name, developer name and owner, falling back to ID/name/owner when developer-name access is unavailable. Where an exact trace ID or uniquely matching developer name is present, the catalogue enriches the observed skill label. It cannot establish all org skills, sharing, or that a skill is unused. Unsupported API versions, missing fields or insufficient permissions are disclosed without blocking trace analytics.
+ 
+Salesforce documents the permission set **labels** AI Skill User and AI Skill Manager. Discover the actual API names through Core SOQL:
+
+```sql
+SELECT Id, Name, Label FROM PermissionSet
+WHERE Label IN ('AI Skill User', 'AI Skill Manager')
+```
+
+The optional lookup uses these labels and displays the returned names, rather than guessing developer names. The extension does not assign permissions or request additional rights. See [Give Users Access to Skills](https://help.salesforce.com/s/articleView?id=ai.skill_builder_give_users_access.htm&type=5).
+
+The [Salesforce development skills](https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/overview.html), [sf-skills repository](https://github.com/forcedotcom/sf-skills) and [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) describe reusable coding-agent skills, not a source of Coworker org execution telemetry. No external skill content/code was incorporated.
+
+### Interpretation
+
+- Skill and delegation counts are trace invocations, not unique configured skills, billable actions, or completed business work. Skill ID is preferred; name-only identities are provisional. Skill data doesn't prove ownership, sharing or non-use across the org.
+- Session participant attribution is preferred; session owner or derived session user is labelled. Multiple distinct participants remain unattributed. Delegations count the originating Coworker step; the child session is not assumed to be joined or billed to the parent.
+- User adoption comparisons use current loaded permission assignments, not historical access, and cannot establish non-usage from missing/capped traces.
+- Salesforce says normal field history does not separate Coworker modifications from manual changes. [Record action controls and audit limitation](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-allow-coworker-update-records.html). Record actions require the Agent Actions toggle, existing CRUD/FLS and user confirmation; up to 15 records per command. [Search, Ask and Update](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-navigate-the-experience.html).
+- Create/update candidates are recognized from a limited action-name adapter, not an official exhaustive Salesforce tool-name inventory. Status and object/record IDs are taken from structured payload fields only. A pending proposal, failure, cancellation, reported success or unknown outcome is displayed separately. Even a reported success is not independent confirmation of a committed CRM write. Do not count one step as one changed record. Unrecognized action names remain in Other action. Real-org fixtures are needed to validate exact tool-name and result schemas. [Coworker API confirmation contract](https://developer.salesforce.com/docs/data/agentforce-coworker/references/agentforce-coworker-api/agentforce-coworker-search-agent-messages.html).
+- File upload guidance: PDF up to 25 MB, JPEG/PNG up to 3.75 MB. Salesforce documents that attached files aren't available for administrative audit review; the extension does not retrieve them or infer upload counts. File upload metering depends on the license and question/file size; no new credit assumptions are made. [Attach files](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-attach-file.html) · [Limits](https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-limits-and-guidelines.html).
+
+
+In v1.0.9, open a loaded session in Session Explorer, then **Session Architecture** for the component topology, chronological map, Step Inspector & Event List, and nested Token & Credit Waterfall / Prompt Architecture & Background / Variables Payload views. Unified Timeline and Topic Flow & Playback remain separate. Tool-role badges identify available tool, skill, topic and call metadata. Use the linked Timeline and Architecture controls to jump to the exact observation; required STDM/reasoning filters are enabled by the jump. Conversation filters are on by default; execution and reasoning traces can be shown when needed. No new entitlement or child-cost attribution rules are introduced. A tool step is not a billed action. Use the canonical ledger for cost context. The playback subtotal is exact request-linked only, with excluded gateway amounts separate. The Rates & Multipliers action-cost estimator is an independent manual text-action scenario; it does not change Coworker prompt metering, entitlement or delegated-session accounting.
 
 ## 1. Follow a request
 
@@ -95,7 +147,7 @@ When Wallet rows carry a matching session/request reference and reporting org, t
 
 No automatic contract/seat pricing or trial detection, no dedicated CLT/HXL or Quick Pages diagnostics. The actual browser and live Salesforce candidate remain to be tested. Telemetry can be partial or delayed. The tool does not invoke AI models or change permissions, licenses, source records or Wallet entitlements.
 
-[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Current candidate validation](VALIDATION_1.0.8.md) · [Historical v1.0.7 validation](VALIDATION_1.0.7.md)
+[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Current release validation](VALIDATION_1.0.9.md) · [Historical v1.0.7 validation](VALIDATION_1.0.7.md)
 
 ## 5. Pilot review and offline support (retained from v1.0.7)
 
