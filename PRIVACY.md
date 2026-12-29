@@ -1,6 +1,6 @@
 # Privacy Policy - AI Trace & Credit Inspector
 
-**Applies to:** v1.0.0–v1.0.12 | **Last updated:** December 29, 2026  
+**Applies to:** v1.0.0–v1.0.13 | **Last updated:** December 29, 2026  
 **Developer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 
 ## Processing and transmission

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.13 — Advanced Coworker Pilot Analysis & Per-Layer Hydration Coverage
+
+- **Advanced Pilot & Execution Analysis (`coworker-advanced.js`):**
+  - Added a collapsible **Advanced pilot & execution analysis** panel inside Coworker Insights with 6 modes and CSV export: **Skill portfolio & adoption**, **Skill efficiency & versions** (p95 latency, success rate, explicit/automatic invocation mode, version comparison), **Delegation & routing**, **CRM action lifecycle** (`Proposed / pending`, `Confirmed`, `Rejected / cancelled`, and structured `oldValue → newValue` field diffs), **Skill access & setup readiness** (read-only `AiSkill` / `AiSkillVersion` / `AiSkillShare` describe & permission assignments), and **Skill regression tests** (deterministic local JSON test runner + downloadable template, zero AI inference or network calls).
+- **Hydration Coverage & Schema-Aware Diagnostics:**
+  - Added per-layer hydration coverage tracking (`Variables`, `Participants`, `Interactions`, `Usage`, `Messages`, `Steps`, `Gateway`) in `live-sync.js` and updated `getSessionLoadState()` so partial hydrations accurately show `◐ Partially Loaded` with **↻ Load Complete**.
+  - Upgraded **Inspect Unpriced** SQL generation in `inspector.js` to resolve actual org column names (`std__` vs. unprefixed) from discovered Data Cloud metadata.
+  - Added read-only `sobjects/(AiSkill|AiSkillVersion|AiSkillShare)/describe` (no query params) to the service-worker allowlist in `background.js` and `describeSkillFields()` in `sf-client.js`.
+  - See [validation](VALIDATION_1.0.13.md).
+
 ## 1.0.12 — Performance, Trace Readability, Coworker Polish & Hardening
 
 - **30-Day Performance & Anti-Lag:**

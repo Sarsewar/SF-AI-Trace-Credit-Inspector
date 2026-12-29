@@ -1,4 +1,4 @@
-# Online and offline support — v1.0.12
+# Online and offline support — v1.0.13
 
 The extension runs the same local analytics engine in both modes. Offline does not require a Salesforce login, API access, an internet connection, a developer backend or an AI model. **Offline can analyze only what you have already loaded.** An empty or missing extract is not evidence of zero usage.
 

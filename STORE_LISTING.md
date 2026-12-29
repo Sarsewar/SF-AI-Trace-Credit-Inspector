@@ -1,6 +1,6 @@
-# Chrome Web Store — v1.0.12 listing and release notes
+# Chrome Web Store — v1.0.13 listing and release notes
 
-**Maintainer only — do not paste this header or checklist into the listing:** The text below describes the v1.0.12 release candidate. Static/regression checks are documented in VALIDATION_1.0.12.md; authenticated live-org and installed MV3 testing remain pending. Verify the complete package in an authorized test org, confirm production disclosures and refresh screenshots before public rollout. See [validation](VALIDATION_1.0.12.md). The Markdown ZIP is an overlay for documentation, not the installable extension.
+**Maintainer only — do not paste this header or checklist into the listing:** The text below describes v1.0.13. Verification checks are documented in VALIDATION_1.0.13.md; authenticated live-org and installed MV3 testing remain pending. Verify the complete package in an authorized test org, confirm production disclosures and refresh screenshots before public rollout. See [validation](VALIDATION_1.0.13.md). The Markdown ZIP is an overlay for documentation, not the installable extension.
 
 ## Name
 
@@ -46,7 +46,13 @@ User agreement: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/ma
 
 Report bugs and feedback: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues
 
-## What's new in v1.0.12 — release-note copy
+## What's new in v1.0.13 — release-note copy
+
+- Added Advanced Coworker Pilot Analysis: Skill portfolio & versions, p95 efficiency, delegation routing, CRM action lifecycle (`Proposed` / `Confirmed` / `Rejected` + field diffs), read-only `AiSkill` metadata/share readiness, and deterministic JSON Skill regression tests.
+- Added per-layer session hydration coverage (`✓` / `◐` + **Load Complete**) and schema-aware **Inspect Unpriced** Data Cloud SQL.
+- Carries forward all v1.0.12 performance, `SourceTypeMessage` drawer, Hide-SOQL CRM focus, and security hardening upgrades. No new permissions.
+
+### Included from v1.0.12
 
 - Major 30-day performance upgrade: deferred dashboard rendering, lazy-paginated Background Calls, debounced search, and revision-based Coworker cache invalidation.
 - Cleaner Agentforce & Coworker timelines: collapsible Agent Reasoning & Tool Batches drawer for structured `SourceTypeMessage` responses, Auto-Title request tagging/exclusion, Turn STDM Actions ↔ LLM Request jumps with JSON Tree viewer, and 3-state session load indicators (`✓` / `◐`).
@@ -56,7 +62,7 @@ Report bugs and feedback: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspect
 
 ## Maintainer submission checklist (not listing copy)
 
-- Upload the **complete** v1.0.12 extension ZIP with manifest.json at its root, not a runtime update or Markdown ZIP alone.
+- Upload the **complete** v1.0.13 extension ZIP with manifest.json at its root, not a runtime update or Markdown ZIP alone.
 - The manifest still declares cookies and tabs and the existing Salesforce-related host permissions. The extension processes authorized data locally; live mode sends authenticated requests to the selected authorized org. Describe actual handling accurately. No new permissions were introduced.
 - Retain the published privacy-policy and support URLs above; verify the public documentation has been updated.
 - Replace screenshots with final merged-build screenshots containing synthetic or approved non-sensitive data; do not disclose real prompts, employee names, customer records or credentials.
