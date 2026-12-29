@@ -1,9 +1,11 @@
 # Privacy Policy - AI Trace & Credit Inspector
 
-**Applies to:** v1.0.0–v1.0.9 | **Last updated:** December 23, 2026  
+**Applies to:** v1.0.0–v1.0.12 | **Last updated:** December 29, 2026  
 **Developer:** [Ankush Sarsewar](https://www.linkedin.com/in/ankush-sarsewar/)
 
 ## Processing and transmission
+
+Chrome manages extension update checks and downloads. Once Chrome reports a downloaded update, the extension uses a browser-owned toolbar badge/title (version only) to signal the pending update and requires it before further use. No customer telemetry, Salesforce records or credentials are sent for this purpose. No developer update service or new storage permission is used.
 
 The extension has no developer-operated backend, analytics, tracking or crash-reporting service. It performs CSV/TSV parsing, calculations, visualizations and best-effort masking locally using conventional application code. The extension does not invoke AI models, send logs to AI inference services or use them for model training. In live mode, the background service worker sends authenticated HTTPS read/query requests and query cancellation requests to the selected Salesforce org. In v1.0.1, the optional live Wallet balance view also sends a narrowly scoped authenticated request to the selected Production org’s consumption-card action to read credit balances; the POST method is used for this read operation, not to purchase or change credit entitlements. Org timezone metadata may be read to align reporting dates. Retrieved balances and timezone settings are processed locally. Explicitly confirmed sandbox reconciliation may query additional logged-in sandbox orgs. API redirects are rejected. Imported files may contain sensitive text; skip-text import options and best-effort export masking reduce exposure but do not guarantee anonymization.
 
@@ -50,3 +52,5 @@ Coworker Intelligence analyzes loaded step inputs and outputs locally. The optio
 The optional Skill catalogue and permission label lookup reads only visible authorized org skill metadata (ID, name, available developer name and owner ID) and actual permission set names/labels. Results remain in memory, scoped to the loaded workspace; no assignments, definitions or CRM records are changed.
 
 The redesigned v1.0.9 UI, launcher, icons and density/theme controls do not introduce persistent extension preferences, tracking or data collection by the developer. A session-cookie detection indicator is not confirmation of API authorization.
+
+In v1.0.12, the extension expands its Manifest V3 Content Security Policy (`img-src 'self' data: blob:; frame-src 'none'; font-src 'self' data:;`), sends Salesforce broker requests with `referrerPolicy: 'no-referrer'`, enforces single-statement read-only SQL checks (`SELECT` only, rejecting `;`, `--`, and `/*` outside literals), and gates clickable CRM Record ID links on live connected-org provenance so offline extracts cannot accidentally navigate to an unrelated org. An optional, opt-in 30-minute local RAM billing-query reuse setting remains strictly in-memory.

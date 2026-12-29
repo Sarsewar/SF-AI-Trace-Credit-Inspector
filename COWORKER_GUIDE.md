@@ -1,6 +1,6 @@
 # Agentforce Coworker: execution, licensing and pilot guide
 
-**For v1.0.9 (preserving the existing canonical billing rules).** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
+**For v1.0.12 (preserving the existing canonical billing rules).** Use this guide for authorized pilot evaluation, not to certify billing or employee performance.
 
 ## Enable native Coworker Insights
 
@@ -55,6 +55,13 @@ The [Salesforce development skills](https://developer.salesforce.com/docs/platfo
 
 
 In v1.0.9, open a loaded session in Session Explorer, then **Session Architecture** for the component topology, chronological map, Step Inspector & Event List, and nested Token & Credit Waterfall / Prompt Architecture & Background / Variables Payload views. Unified Timeline and Topic Flow & Playback remain separate. Tool-role badges identify available tool, skill, topic and call metadata. Use the linked Timeline and Architecture controls to jump to the exact observation; required STDM/reasoning filters are enabled by the jump. Conversation filters are on by default; execution and reasoning traces can be shown when needed. No new entitlement or child-cost attribution rules are introduced. A tool step is not a billed action. Use the canonical ledger for cost context. The playback subtotal is exact request-linked only, with excluded gateway amounts separate. The Rates & Multipliers action-cost estimator is an independent manual text-action scenario; it does not change Coworker prompt metering, entitlement or delegated-session accounting.
+
+
+### v1.0.12 Coworker readability & provenance enhancements
+- **Hide SOQL / read-only queries (default on):** On **CRM actions** and **Execution explorer**, routine SOQL/read/lookup/search actions are hidden by default so **Create** and **Update** candidates stand out immediately. Uncheck the toggle anytime to inspect read queries; a live count shows how many read actions are hidden.
+- **Clickable Record IDs with org provenance validation:** Record IDs and output IDs are truncated to 2 links per row on screen (with a `+N more` expander) while CSV exports always include every ID. Clickable `https://<sfHost>/<id>` links are enabled **only** for live-fetched sessions from the currently connected org; offline CSV imports and local Builder traces render plain monospace IDs to prevent opening records in the wrong org.
+- **Standard ID object inference & plain-English labels:** When a tool payload omits an explicit Salesforce object API name, standard 3-character Record ID prefixes (`001` → `Account (from ID)`, `006` → `Opportunity (from ID)`, `500` → `Case (from ID)`, etc.) are inferred conservatively. Inline helper notes clarify that **Object unavailable** means the tool JSON omitted an object name and **Outcome not established** means the output JSON lacked an explicit success/failure field (not necessarily a failure).
+- **Revision-based cache invalidation:** Coworker trace aggregation is memoized for 30-day responsiveness and automatically invalidated whenever workspace data revision, hydrated session state, or step input/output payloads change.
 
 ## 1. Follow a request
 
@@ -147,7 +154,7 @@ When Wallet rows carry a matching session/request reference and reporting org, t
 
 No automatic contract/seat pricing or trial detection, no dedicated CLT/HXL or Quick Pages diagnostics. The actual browser and live Salesforce candidate remain to be tested. Telemetry can be partial or delayed. The tool does not invoke AI models or change permissions, licenses, source records or Wallet entitlements.
 
-[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Current release validation](VALIDATION_1.0.9.md) · [Historical v1.0.7 validation](VALIDATION_1.0.7.md)
+[Calculation guide](CALCULATION_GUIDE.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Current release validation](VALIDATION_1.0.12.md) · [Historical v1.0.7 validation](VALIDATION_1.0.7.md)
 
 ## 5. Pilot review and offline support (retained from v1.0.7)
 

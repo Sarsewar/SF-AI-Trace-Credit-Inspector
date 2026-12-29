@@ -1,4 +1,4 @@
-# Online and offline support — v1.0.9
+# Online and offline support — v1.0.12
 
 The extension runs the same local analytics engine in both modes. Offline does not require a Salesforce login, API access, an internet connection, a developer backend or an AI model. **Offline can analyze only what you have already loaded.** An empty or missing extract is not evidence of zero usage.
 
@@ -40,3 +40,9 @@ See [Calculation Guide](CALCULATION_GUIDE.md), [Coworker Guide](COWORKER_GUIDE.m
 ## Coworker Intelligence (v1.0.9)
 
 Import matching STDM session headers, interactions, participants and step records, including structured InputValueText and OutputValueText, plus existing usage/user information when available. The redesigned Skills, CRM actions and Agent delegation dashboards, date-range trends and CSV reports work offline. **Refresh local** rebuilds the insights from loaded memory without an API query. **Get all skill insights**, **Get all action insights**, **Fetch missing payloads** and the optional AiSkill/permission catalogue lookup require a valid connected live session; they do not operate offline. The catalogue is not required for skill usage reporting. In online mode, targeted scans reuse complete lazy-loaded sessions and completed scans within the current workspace; they do not guarantee full coverage or zero query charges. The refreshed Studio navigation, density, themes, tool badges and Timeline/Architecture jumps work on available loaded data. Current access assignment evidence is available only when loaded by the existing authorized online lookup. Missing or unsupported payloads and incomplete coverage remain unknown. No file attachments are retrieved and no CRM actions are executed. See [Coworker guide](COWORKER_GUIDE.md).
+
+## v1.0.12 offline & performance notes
+
+- **Deferred rendering & complete exports:** Hidden dashboards render on demand when opened to keep 30-day datasets responsive. Executive PDF printing and JSON/CSV/Custom exports automatically flush any required deferred views first so exports are never incomplete.
+- **Background Calls lazy pagination:** Large Background / Sessionless Calls tables render in 100-row chunks on screen while CSV/JSON/TXT exports include all matching rows.
+- **Record ID provenance in offline mode:** Because offline extracts may originate from a different org than any browser tab, Coworker CRM Record IDs render as plain monospace codes in offline mode rather than clickable links. Loaded offline sessions show a `✓ Loaded (Offline)` indicator.

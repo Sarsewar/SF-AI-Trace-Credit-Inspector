@@ -1,37 +1,63 @@
-# Chrome Web Store listing (v1.0.8 copy-ready candidate)
+# Chrome Web Store — v1.0.12 listing and release notes
 
-**Maintainer note (not listing copy):** Verify the final installed extension in a permitted test org as described in [VALIDATION_1.0.8.md](VALIDATION_1.0.8.md). No permission expansion is present in this manifest. Refresh session screenshots after verifying the final build.
+**Maintainer only — do not paste this header or checklist into the listing:** The text below describes the v1.0.12 release candidate. Static/regression checks are documented in VALIDATION_1.0.12.md; authenticated live-org and installed MV3 testing remain pending. Verify the complete package in an authorized test org, confirm production disclosures and refresh screenshots before public rollout. See [validation](VALIDATION_1.0.12.md). The Markdown ZIP is an overlay for documentation, not the installable extension.
 
 ## Name
+
 AI Trace & Credit Inspector
 
 ## Short description
+
 Local, read-only developer analytics compatible with Salesforce: AI usage, prompt analysis, session traces and estimated costs.
 
 ## Category
+
 Developer Tools
 
-## Detailed description
-AI Trace & Credit Inspector is a free, independent, experimental developer utility compatible with Salesforce. It combines authorized telemetry and approved CSV/TSV extracts into a local investigation workspace for developers and administrators. The extension uses local rules and calculations to visualize existing logs; it does not invoke AI models or submit data to AI inference services.
+## Detailed description — copy-ready
 
-Explore pilot adoption and recurring use cases. Inspect available user-role prompts separately from system instructions, guardrails and assistant responses, subject to the quality of the available trace data. Export approved prompt samples to identify recurring business requests, training opportunities and knowledge gaps. Review usage by user, feature and session, and inspect feedback and sessionless calls.
+AI Trace & Credit Inspector is a free, independent developer utility for investigating AI usage, session behavior, pilot adoption and estimated costs. It analyzes authorized Salesforce telemetry or approved CSV/TSV files directly in your browser.
 
-Key workflows:
-- Review Coworker adoption, engagement, feedback and user-role prompt samples for authorized pilot analysis.
-- Examine six structured metering categories, including unclassified non-metered usage and separately identified estimated or unverified metered exposure, burn trends and calculation records. Review local contract rates and multipliers, and compare independent text-action planning scenarios without changing recorded usage totals; confirm the rate once before the first live fetch in a workspace.
-- Investigate session traces, structured LLM responses with raw-response copy, topic and action records, errors, guardrails and feedback. Explore the redesigned Session Architecture workspace with an interactive execution map, step playback, event filters and credit-ledger drill-down. Explore additional architecture diagrams with pan, zoom and full-screen viewing.
-- Analyze approved CSV/TSV files offline, or use authorized, read-only live queries where browser-session authentication is permitted. No Apex installation is required.
-- Export selected local reports in supported CSV, JSON or text formats. Role detection and masking are best-effort.
+Key features:
 
-Privacy and permissions: analytics are processed within the browser without a developer-operated backend or advertising. Live mode reads Salesforce session cookies for authenticated requests to the selected authorized organization. The extension may process identifiers, AI prompts, responses, feedback and usage records. No records are sent to the developer by the application. Obtain explicit organizational authorization, including for any exports; do not bypass API or access restrictions. If live access is not permitted, use approved offline extracts instead.
+• Coworker Skill Intelligence — most-used skills, user-by-skill matrices, weekly adoption trends and filtered reports. Explore structured CRM action candidates and agent hand-offs with trace evidence.  
+• Session Explorer — inspect user-role prompts separately from system and guardrail instructions, structured responses, interactive execution maps and error evidence.  
+• Credit analytics — distinguish metered usage, seat-based unmetered equivalents, excluded and unknown usage. Review contract rates, action-cost scenarios and available Wallet reconciliation. Estimate usage in Sandbox, SDO or trial orgs where Wallet data is unavailable, subject to supported telemetry.  
+• Local reports — analyze recurring requests, adoption and power-user patterns with authorized exports.  
+• Online and offline modes — read-only live queries where permitted, or analyze approved CSV/TSV extracts without org API access.
 
-This is a companion for investigation, not a substitute for official dashboards, invoices, license entitlements or contractual terms. Results may be incomplete or wrong as schemas, metering and pricing change. Queries may incur charges. Independently verify material outputs against Digital Wallet, your contract and invoices. The extension is provided as-is subject to applicable law. It is not affiliated with, sponsored, endorsed or officially supported by Salesforce.
+Privacy by design:
+
+• No developer-operated backend, advertising or tracking.  
+• No sale of user data.  
+• No AI inference or model training on customer data.  
+• Local analysis and user-controlled exports.  
+• Authenticated HTTPS requests to authorized orgs in live mode.
+
+Live access uses existing browser-session authentication and requires organizational approval. Trace coverage, role detection and masking are best-effort. Queries may consume credits; observed actions are not proof of completed record writes or billable units. Estimates are not invoices: independently verify material results against official billing records and your contract.
+
+Independent, experimental, vibe-coded developer project. Not affiliated with, endorsed by or officially supported by Salesforce. Use only with authorization.
+
+Calculation guide: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/CALCULATION_GUIDE.md
+
+Privacy policy: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/PRIVACY.md
 
 User agreement: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/TERMS.md
-Privacy: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/PRIVACY.md
-References: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/blob/main/REFERENCES.md
-Support: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues
 
-Development note: this is an independent vibe-coded developer project.
+Report bugs and feedback: https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues
 
-Salesforce, Agentforce, Data Cloud, Data 360, Einstein and Digital Wallet are trademarks of Salesforce, Inc.
+## What's new in v1.0.12 — release-note copy
+
+- Major 30-day performance upgrade: deferred dashboard rendering, lazy-paginated Background Calls, debounced search, and revision-based Coworker cache invalidation.
+- Cleaner Agentforce & Coworker timelines: collapsible Agent Reasoning & Tool Batches drawer for structured `SourceTypeMessage` responses, Auto-Title request tagging/exclusion, Turn STDM Actions ↔ LLM Request jumps with JSON Tree viewer, and 3-state session load indicators (`✓` / `◐`).
+- Enhanced Coworker CRM Actions: default-on Hide SOQL / read-only filter to spotlight Create/Update actions, provenance-checked clickable Record ID links (truncated on UI, full in CSV), and standard ID object inference.
+- Added Data Layer Presets, opt-in 30-minute billing query reuse, in-flight Data Cloud query deduplication, and consistent `~` prefixes on local estimates.
+- Tightened MV3 CSP, read-only single-statement SQL validation, and synchronized mandatory update handling. No new permissions.
+
+## Maintainer submission checklist (not listing copy)
+
+- Upload the **complete** v1.0.12 extension ZIP with manifest.json at its root, not a runtime update or Markdown ZIP alone.
+- The manifest still declares cookies and tabs and the existing Salesforce-related host permissions. The extension processes authorized data locally; live mode sends authenticated requests to the selected authorized org. Describe actual handling accurately. No new permissions were introduced.
+- Retain the published privacy-policy and support URLs above; verify the public documentation has been updated.
+- Replace screenshots with final merged-build screenshots containing synthetic or approved non-sensitive data; do not disclose real prompts, employee names, customer records or credentials.
+- Verify the installed version, live/offline behavior and developer dashboard declarations against the actual distribution. This checklist is not a platform-compliance certification or approval.

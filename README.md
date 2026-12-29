@@ -1,6 +1,6 @@
-# AI Trace & Credit Inspector (v1.0.9)
+# AI Trace & Credit Inspector (v1.0.12)
 
-![Release](https://img.shields.io/badge/release-1.0.9-blue)
+![Release](https://img.shields.io/badge/release-1.0.12-blue)
 [![Support](https://img.shields.io/badge/support-GitHub%20Issues-orange)](https://github.com/Sarsewar/SF-AI-Trace-Credit-Inspector/issues)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-green)](#installation)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-teal)](#)
@@ -11,13 +11,23 @@
 
 **AI Trace & Credit Inspector** is an **independent, experimental Chrome developer extension** for authorized developers, administrators, architects and technical pilot leads to inspect **Agentforce** and **Agentforce Coworker** sessions, reconcile **Flex Credits** across **Production + Sandbox** orgs, track **Coworker Insights (`afcw_*`)** telemetry and written feedback, visualize **Consumption Analytics**, explore **Live Interactive ERDs**, audit **STDM topics/steps/guardrails**, investigate **Background / Sessionless AI Calls**, and export **recognized user-role prompts with optional best-effort masking** — either **Online** directly against your logged-in org or **Offline** via local CSV/TSV uploads.
 
-**About this release:** This documentation describes the final merged v1.0.9 build prepared for submission. Check the Chrome Web Store listing for the currently published version. The public GitHub repository is a documentation and issue-tracking portal; an installable package is not proof of Chrome Web Store publication. The MIT license applies to covered distributed materials.
+**About this release:** This documentation describes the v1.0.12 release candidate (`AI_Trace_Credit_Inspector_v1.0.12_RC2.zip`) prepared for validation and submission. Check the Chrome Web Store listing for the currently published version. The public GitHub repository is a documentation and issue-tracking portal; an installable package is not proof of Chrome Web Store publication. The MIT license applies to covered distributed materials.
+
+**What's new in v1.0.12:** Major performance, readability, Coworker analytics, and security release while preserving the 2-row compact header, all six themes, and canonical billing formulas:
+- **30-Day Performance & Anti-Lag:** Deferred hidden dashboard rendering (`dirtyViews`, with automatic `flushDirtyViews()` before Executive PDF and JSON/CSV exports), revision + payload-digest memoization in Coworker Intelligence, 100-row lazy pagination for Background Calls (full exports intact), precomputed session timestamps, debounced Explorer search (`150ms`), and removal of expensive `subtree` mutation observers.
+- **Structured Agent Responses & Turn Traceability:** Parses Salesforce `|[class SourceTypeMessage { ... }]` payloads into a collapsible **Agent Reasoning & Tool Batches** drawer (with `✓`/`✕` tool pills, counts, categories, copyable `tooluse_...` IDs, and clean final Markdown), detects and collapses internal **Auto-Title** LLM requests (excluding them from User Prompt Mining), links each turn's **STDM Actions & Steps** directly to its pretty-printed JSON / **JSON Tree** and **LLM Request**, and marks sessions with 3-state load indicators (`✓ Loaded in RAM`, `◐ Partially Loaded`, or unloaded).
+- **Coworker Intelligence & Query Control:** Defaults to **Hide SOQL / read-only queries** so CRM Create/Update actions stand out; renders clickable Salesforce Record ID links (truncated to 2 on UI with `+N more`, full list in CSV, enabled only for live-fetched connected-org records to prevent cross-org navigation); infers standard objects from 3-character ID prefixes when tool JSON omits object names; adds plain-English explanations for `Object unavailable` and `Outcome not established`; and adds **Data Layer Presets** plus an opt-in **30-minute billing query reuse** toggle inside **Layers** alongside in-flight Data Cloud query deduplication and `structuredClone` cache isolation.
+- **Security, Estimates & UI Polish:** Tighter MV3 CSP (`img-src`, `frame-src 'none'`, `font-src`), single-statement read-only SQL enforcement (`isSingleRead` blocking comments and `;`), encoded path/duplicate-parameter rejection, `referrerPolicy: 'no-referrer'`, synchronized mandatory update persistence, consistent `~` prefixes on local estimates (exact Wallet values unmarked), wider live org name visibility in the header, and the Accuracy Warning card on Home. See [v1.0.12 validation](VALIDATION_1.0.12.md).
+
+**What's new in v1.0.11:** Chrome's native update-ready notification activates a mandatory update gate in the workspace, popup and launcher. Updates are not repeatedly polled; a confirmed update must be applied before further analysis. Reload discards RAM-only data. When no newer update is confirmed, offline mode remains available. No new permissions. Native installed Chrome and live-org acceptance are still required.
+
+**What's new in v1.0.10:** Retains the v1.0.9 Studio interface and all existing dashboards, with validated Skill/CRM/delegation coverage, complete-session history scanning and safe cache reuse, plus a corrected Learn Mode link, batched timeline rendering and debounced architecture resizing.
 
 **What's new in v1.0.9:** A refreshed Studio UI, popup, launcher and icons; a view breadcrumb, compact/comfortable density, six themes and Alt+B navigation-rail shortcut. Coworker Insights opens directly on Skills, with dedicated CRM actions, Agent delegation, Adoption & access, Usage & feedback, Execution explorer and Tools & exports tabs. Explore skill/user rankings, UTC daily/weekly trends, matrices, structured action outcomes and filtered CSV reports. Optional **Get all skill insights** and **Get all action insights** search remaining loaded Coworker session headers without opening every session; complete lazy-loaded traces and prior scans are reused. Refresh local rebuilds the dashboards without an API query. The Unified Timeline shows tool/skill/topic/call identifiers where available, defaults to user messages and agent responses, and supports exact bidirectional jumps with Session Architecture, including hidden reasoning steps. Guides and execution/consumption evidence start collapsed. These trace observations are not a CRM write audit or billing ledger. Existing billing rules and browser permissions are preserved. See [Coworker guide](COWORKER_GUIDE.md) and [v1.0.9 validation](VALIDATION_1.0.9.md).
 
 **What's new in v1.0.8:** Session Explorer retains Unified Timeline and Topic Flow & Playback and adds a redesigned **Session Architecture** workspace: a four-stat summary, component topology, interactive three-lane execution map, playback, searchable timed event list, step details, and integrated Token & Credit Waterfall, Prompt Architecture & Background, and Variables Payload sub-tabs. The canonical billing, live query and offline import engines remain identical to v1.0.7. No browser or host permissions were added.
 
-**Release notes:** [Changelog](CHANGELOG.md) · [Offline support](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation](VALIDATION_1.0.9.md) · [Pricing research and scope](PRICING_AUDIT_1.0.8.md).
+**Release notes:** [Changelog](CHANGELOG.md) · [Offline support](OFFLINE_SUPPORT.md) · [Calculation guide](CALCULATION_GUIDE.md) · [Coworker guide](COWORKER_GUIDE.md) · [Validation](VALIDATION_1.0.12.md) · [Pricing research and scope](PRICING_AUDIT_1.0.8.md).
 
 **Action-cost planning:** Open **Rates & Multipliers → Action Cost Estimator** to compare flat text-action and feature-specific 10K eligible-token scenarios. Optional session action evidence reads the loaded ledger, separating recorded/estimated quantities, observed STDM steps and prompt units. Scenario inputs never alter billing totals.
 
@@ -113,7 +123,7 @@ Immediately upon connecting to an org (using metadata and core API checks before
 - **Six-category financial clarity:** Separates DMO metered estimates, gateway estimates, unverified assumed metered, seat-based unmetered, platform-excluded and unclassified unmetered volume with a live visual Donut chart and editable Rate Card / Multipliers registry.
 
 ### ⭐ Agentforce Coworker Insights
-- **Skill Intelligence, CRM actions and agent delegation:** Structured action evidence, most-used skills, user-by-target matrices, adoption trends, outcome and object/record reference filters, and summary/execution exports. Use the targeted bulk scan buttons in connected mode or import full STDM step payloads offline. See the [Coworker guide](COWORKER_GUIDE.md).
+- **Skill Intelligence, CRM actions and agent delegation:** Structured action evidence, most-used skills, user-by-target matrices, adoption trends, default-on **Hide SOQL / read-only queries** focus filter for Create/Update actions, clickable live-org Record ID links (truncated on UI, full in CSV, disabled for offline/Builder traces to prevent cross-org links), 3-character ID object inference, plain-English `Object unavailable` / `Outcome not established` guidance, revision-based cache invalidation, and summary/execution exports. Use the targeted bulk scan buttons in connected mode or import full STDM step payloads offline. See the [Coworker guide](COWORKER_GUIDE.md).
 - **Usage & feedback** retains the existing `afcw_*` telemetry:
 - Queries `afcw_QueryEvent__dlm`, `afcw_ResultEvent__dlm`, and `afcw_ResultInteractionEvent__dlm` (Online optional layer or Offline Data Cloud SQL 3–5):
   - **Headline Adoption & Usage:** Distinct **Active Users** across all surfaces, **Total Queries**, **Avg Queries / Active User**, and **Median Query Length** (Ask-Mode `Surface_q = Conversational` word-count formula).
@@ -128,6 +138,8 @@ Immediately upon connecting to an org (using metadata and core API checks before
   - Inline Digital Wallet guidance highlighting seat-based CRM/Slack search exclusions, prompt-only tag scope, and separate Data 360 query usage types.
 
 ### 🔍 Deep Session Explorer & Lazy Loading
+- **Structured `SourceTypeMessage` & Auto-Title Handling (v1.0.12):** Automatically parses Salesforce `|[class SourceTypeMessage { ... }]` responses into a collapsible **Agent Reasoning & Tool Batches** drawer (`✓`/`✕` tool pills, counts, categories, copyable `tooluse_...` IDs) while displaying the final response as clean Markdown. Internal conversation **Auto-Title** LLM requests are tagged, collapsed by default, and excluded from User Prompt Mining.
+- **Turn Action Linkage & 3-State Load Indicators (v1.0.12):** Each Agent Response includes a collapsible **Turn STDM Actions & Steps** summary jumping directly to pretty-printed STDM JSON (**Inspect JSON Tree**) and the turn's **LLM Request**. The Session List and header distinguish **✓ Fully Loaded**, **◐ Partially Loaded**, and unloaded sessions.
 - **Three top-level tabs:** Unified Timeline (default), Topic Flow & Playback, and Session Architecture. Open Session Architecture for the new four-stat overview, recorded-component topology, three-lane chronological map, scrubber and timed event search. Its four sub-tabs contain Step Inspector & Event List, Token & Credit Waterfall (including the visual credit journey), Prompt Architecture & Background, and Variables Payload.
 - **Interpretation:** The execution map depicts loaded trace order, not a continuous live stream or proof of causality. Untimed records may be included in the component counts but are not in chronological playback. Step counts are not chargeable action counts. Use the canonical ledger for billing estimates; the running ticker covers exact timed request-linked rows only. Excluded gateway estimates are shown separately, and unlinked ledger rows are counted without attributing them to steps.
 - Paginated session browser filtered by **User**, **Week**, and **Search**; heavy prompts, responses, masked Trust Layer payloads, and STDM step I/O are **lazy-loaded only when you click a session**.
@@ -359,6 +371,20 @@ Found a bug, org-specific schema difference, or have a feature request?
 
 ## 11. Release history
 
+### v1.0.12 — Performance, Trace Readability, Coworker Polish & Hardening
+
+- Deferred dashboard rendering (`dirtyViews`) with automatic pre-export flushing, revision-based Coworker cache invalidation, 100-row lazy Background Calls pagination, and debounced Explorer search for smooth 30-day analysis.
+- `SourceTypeMessage` reasoning/tool-batch drawer, Auto-Title detection & prompt-mining exclusion, Turn STDM Actions ↔ LLM Request jumps with pretty JSON/Tree viewer, and 3-state session load indicators (`✓` / `◐`).
+- Default-on Coworker **Hide SOQL / read-only queries** filter, provenance-checked clickable Record ID links, 3-char ID object inference, Data Layer Presets, opt-in 30-minute billing query reuse, in-flight Data Cloud query dedup, `~` estimate prefixes, expanded MV3 CSP, single-read SQL hardening, and synchronized mandatory update persistence. See [v1.0.12 validation](VALIDATION_1.0.12.md).
+
+### v1.0.11 — Mandatory Chrome update gate
+
+- Enforces Chrome-confirmed extension updates across popup, launcher, and workspace using the browser-owned toolbar badge/title without adding permissions or storage.
+
+### v1.0.10 — Maintenance release
+
+- Removed unused prototype assets, fixed Session Explorer Learn Mode Step 3, batched timeline observer updates, debounced architecture resizes, and aligned native light/dark form controls. See [v1.0.10 validation](VALIDATION_1.0.10.md).
+
 ### v1.0.9 — Coworker Intelligence and Studio refresh
 
 - Redesigned UI and icons, improved navigation and density controls; enhanced Skills, CRM action and delegation analytics with selective live evidence retrieval and local cache reuse.
@@ -420,7 +446,9 @@ Agentforce, Data Cloud, Data 360, Digital Wallet, Einstein and Salesforce are tr
 - [Privacy Policy](PRIVACY.md) — data handled, cookie access, network behavior, retention and exports.
 - [Security guidance](SECURITY.md) — safe testing and private vulnerability reporting.
 - [Changelog](CHANGELOG.md) — release history.
-- [v1.0.9 validation](VALIDATION_1.0.9.md) — final merged-build checks and remaining live acceptance.
+- [v1.0.12 validation](VALIDATION_1.0.12.md) — current release-candidate checks, regression fixes, and remaining live acceptance.
+- [v1.0.10 validation](VALIDATION_1.0.10.md) — historical maintenance release checks.
+- [v1.0.9 validation](VALIDATION_1.0.9.md) — historical merged-build checks.
 - [v1.0.8 validation](VALIDATION_1.0.8.md) — historical candidate checks.
 - [Pricing research](PRICING_AUDIT_1.0.8.md) — action-unit assumptions and implementation limits.
 

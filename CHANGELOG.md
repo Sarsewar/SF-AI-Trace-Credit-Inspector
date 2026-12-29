@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.0.12 — Performance, Trace Readability, Coworker Polish & Hardening
+
+- **30-Day Performance & Anti-Lag:**
+  - Deferred rendering of hidden dashboards via `dirtyViews`, automatically flushing required views (`flushDirtyViews()`) before Executive PDF printing and JSON/CSV/Custom exports.
+  - Added revision-based + step-payload-digest memoization to `coworkerIntelligence.collect()` with explicit cache invalidation (`bumpDataRevision()` / `coworkerIntelligence.invalidateCache()`).
+  - Paginated Background / Sessionless Calls (`#tblOrphanRequests`) into 100-row lazy slices (**Load Next 100** / **Show All**) while preserving complete CSV/JSON/TXT exports.
+  - Precomputed session timestamps before sorting, debounced Explorer search (`150ms`), and removed the high-frequency `subtree: true` workspace `MutationObserver`.
+- **Session Inspector & Trace Readability:**
+  - Added a balanced-brace parser and UI renderer for Salesforce `|[class SourceTypeMessage { ... }]` agent responses: intermediate thoughts and `toolBatch` calls collapse into **"🔍 Agent Reasoning & Tool Batches"** (with `✓`/`✕` tool pills, counts, categories, copyable `tooluse_...` IDs, and raw payload toggle) while the final `agentMessage` renders cleanly as Markdown (and cleans Timeline / Prompts+Responses exports).
+  - Detected internal **Auto-Title** LLM requests (`Produce a title for the message delimited by <message> tags`), tagging them `🏷️ Auto-Title`, collapsing them by default, showing the extracted message cleanly, and excluding them from User Prompt Mining exports.
+  - Added a collapsible **"⚙️ Turn STDM Actions & Steps"** summary on Agent Responses linking directly to pretty-printed STDM step JSON (**Inspect JSON Tree**) and the turn's **LLM Request**.
+  - Added 3-state session load indicators: green `✓` (`✓ Loaded in RAM` / `✓ Loaded (Offline)`), amber `◐` (`◐ Partially Loaded`), and unloaded.
+- **Coworker Intelligence & Query Controls:**
+  - Added **Hide SOQL / read-only queries (focus on Create & Update)** (checked by default on **CRM actions** and **Execution explorer**) with live hidden-count indicator.
+  - Turned Record IDs into clickable Salesforce links truncated to 2 on UI (`+N more` expander, full list in CSV), gated by `canLinkToConnectedOrg()` so offline imports and Builder traces render plain `<code>` IDs and never open in the wrong org.
+  - Added conservative 3-character standard Salesforce ID object inference (`Account (from ID)`, `Opportunity (from ID)`, etc.) and plain-English helper notes for `Object unavailable`, `Outcome not established`, and bulk scan vs. lazy session loading.
+  - Added **Data Layer Presets** and an opt-in **Reuse complete billing queries (up to 30 min)** toggle inside the **Layers** popover, backed by in-flight Data Cloud query deduplication (`pendingDc`), epoch invalidation, and `structuredClone` cache isolation.
+- **UI, Estimates, Security & Update Gate:**
+  - Preserved the v1.0.11 2-row compact header, restored creator attribution and all 6 curated themes cleanly, removed the `#v109ViewCrumb` badge so `#liveOrgPill` stays visible, added the Accuracy Warning card on Home, and applied consistent `~` prefixes to local estimates (keeping reported Wallet THEC/TEUE totals exact).
+  - Expanded MV3 CSP (`img-src 'self' data: blob:; frame-src 'none'; font-src 'self' data:;`), enforced single-statement read-only SQL (`isSingleRead` rejecting `;`, `--`, `/*`), rejected encoded path traversal and duplicate query parameters, set `referrerPolicy: 'no-referrer'`, synchronized mandatory update persistence (`updatePersistPromise`), and handled `UPDATE_REQUIRED` directly in `sfFetch()`.
+  - See [validation](VALIDATION_1.0.12.md).
+
+## 1.0.11 — Mandatory Chrome update gate
+
+- Automatically responds to a Chrome-confirmed update-ready event; the browser-owned action badge communicates pending updates and the popup, launcher and workspace require updating before continuing.
+- No repeated Web Store polling, new permissions or changes to billing and query logic. A missing, failed or throttled check alone does not block offline use.
+- Mocked lifecycle, worker restart, popup, launcher, workspace and offline regression tests passed. Installed Chrome and live-org acceptance are pending.
+
+## 1.0.10 — Maintenance release
+
+- Retains the v1.0.9 UI; removes unused v1.1.0 prototype assets.
+- Carries forward the logic-only Coworker evidence update: discovery across loaded headers, full associated session history, shared deduplicated action counts and safe reuse of complete query results.
+- Corrects Session Explorer Learn Mode Step 3; batches timeline observer work and debounces architecture resizing. Empty badges are hidden and native controls follow light/dark canvas themes.
+- Preserves financial calculations, manifest permissions, read-only API boundaries and offline features. See [validation](VALIDATION_1.0.10.md).
+
 ## 1.0.9 — Coworker Intelligence & refreshed Studio UI
 
 - Refreshed the Studio interface, popup, page launcher and extension icons, retaining existing features. Added active-view breadcrumb, collapsed-rail tooltips, Comfy/Compact density and Alt+B rail toggle; retained all six themes. Preferences are in-memory.

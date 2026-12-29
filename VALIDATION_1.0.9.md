@@ -1,4 +1,6 @@
-# v1.0.9 — Final merged-build validation
+# v1.0.9 — Historical merged-build validation
+
+> Historical record of the v1.0.9 overlay. The complete v1.0.10 Chrome Web Store package is standalone; see [current validation](VALIDATION_1.0.10.md).
 
 **Date:** December 23, 2026.  
 **Scope:** Final v1.0.9 Studio redesign merged with the latest v1.0.9 review-fixes implementation. The release update is a 16-file overlay, not a standalone Chrome extension. Apply it to the complete supported v1.0.9 folder (either the latest validated baseline or the supplied redesigned baseline); retain all other application files. The two Markdown update packages are documentation overlays only.
